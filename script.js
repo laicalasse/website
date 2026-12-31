@@ -222,7 +222,7 @@ const show = (el, text) => {
   const odds = $('#odds');
   const ODDS = [10, 8, 6, 5, 4, 3, 2]; // one in this many makes a customer better off
   const QUARTERS = 4;
-  const MOST = Number(made.max) * QUARTERS; // one leaf for each thing delivered in a year
+  const MOST = Number(made.max) * QUARTERS; // one leaf for each feature shipped in a year
   const heaps = { good: { seed: 3, leaves: [] }, rest: { seed: 7, leaves: [] } };
   let started = false;
 
@@ -296,7 +296,7 @@ const show = (el, text) => {
   const update = () => {
     const total = made.value * QUARTERS;
     const good = Math.round(total / ODDS[odds.value]);
-    const texts = { made: `${made.value} things`, odds: `1 in ${ODDS[odds.value]}`, good: `${good}`, rest: `${total - good}` };
+    const texts = { made: `${made.value} features`, odds: `1 in ${ODDS[odds.value]}`, good: `${good}`, rest: `${total - good}` };
     for (const dial of [made, odds]) {
       dial.style.setProperty('--p', (dial.value - dial.min) / (dial.max - dial.min));
       dial.setAttribute('aria-valuetext', texts[dial.id]);
