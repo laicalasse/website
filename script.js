@@ -213,20 +213,17 @@ const show = (el, text) => {
   el.textContent = text;
   if (!calm.matches) el.animate([{ opacity: 0.2, transform: 'translateY(0.22em)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
 };
-const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
-/* ── Work versus waiting: AI shrinks the small heap, fewer desks shrink the large one ── */
+/* ── Delivered versus worth it: more output feeds both heaps, better choices move leaves from one to the other ── */
 {
-  const section = $('.waiting');
+  const section = $('.worth');
   const ground = $('.ground');
-  const speed = $('#speed');
-  const desks = $('#desks');
-  const WORK = 6 * 60; // minutes of work in the request
-  const DAY = 8 * 60;
-  const DAYS_PER_DESK = 2;
-  const LEAF = 15; // minutes
-  const MOST = (Number(desks.max) * DAYS_PER_DESK * DAY) / LEAF;
-  const heaps = { work: { seed: 3, leaves: [] }, waiting: { seed: 7, leaves: [] } };
+  const made = $('#made');
+  const odds = $('#odds');
+  const ODDS = [10, 8, 6, 5, 4, 3, 2]; // one in this many makes a customer better off
+  const QUARTERS = 4;
+  const MOST = Number(made.max) * QUARTERS; // one leaf for each thing delivered in a year
+  const heaps = { good: { seed: 3, leaves: [] }, rest: { seed: 7, leaves: [] } };
   let started = false;
 
   // Same random numbers every time, so a heap keeps its shape when the page is resized.
@@ -242,15 +239,16 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
   const stack = (f) => {
     const { w, h } = f;
     const wide = w >= 960;
-    const side = parseFloat(getComputedStyle($('.wrap', section)).paddingLeft);
-    const base = wide ? Math.min(w * 0.46, 680) : Math.min(w * 0.8, 420);
-    const peak = wide ? Math.min(h * 0.56, 440) : 215;
-    f.size = wide ? 34 : 24;
-    heaps.work.at = side + base / 8;
-    heaps.waiting.at = wide ? w - side - base * 0.44 : w * 0.6;
-    heaps.work.room = wide ? 150 : 215;
-    heaps.waiting.room = wide ? h : 215;
-    ground.style.setProperty('--waiting-x', `${heaps.waiting.at}px`);
+    const text = $('.worth-text', section).getBoundingClientRect();
+    const left = wide ? text.right - section.getBoundingClientRect().left : 0; // on wide screens the heaps lie beside the text
+    const free = w - left;
+    const base = wide ? Math.min(free * 0.78, 660) : Math.min(w * 0.82, 440);
+    const peak = wide ? Math.min(h * 0.58, 480) : 215;
+    f.size = wide ? 36 : 25;
+    heaps.good.at = left + free * 0.24;
+    heaps.rest.at = left + free * 0.68;
+    ground.style.setProperty('--good-x', `${heaps.good.at}px`);
+    ground.style.setProperty('--rest-x', `${heaps.rest.at}px`);
     for (const heap of Object.values(heaps)) {
       const random = seeded(heap.seed);
       heap.spots = Array.from({ length: MOST }, (_, i) => {
@@ -274,50 +272,42 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
   const setHeap = (heap, count) => {
     const { leaves } = heap;
     const pace = Math.min(0.014, 1.1 / Math.abs(count - leaves.length));
+    const ceiling = field.w >= 960 ? 0 : field.h - 215; // on a phone, start below the text
     for (let k = 0; leaves.length < count; k++) {
       const i = leaves.length;
       const spot = heap.spots[i];
       const leaf = field.add({ place: () => [heap.spots[i].x, heap.spots[i].y], scale: spot.scale, rot: spot.rot, flat: spot.flat });
-      const ceiling = field.h - heap.room; // start below any text that stands above this heap
       field.fall(leaf, { from: [spot.x + between(-60, 60), Math.max(ceiling, spot.y - between(200, 420))], delay: k * pace });
       leaves.push(leaf);
     }
     for (let k = 0; leaves.length > count; k++) {
-      field.blow(leaves.pop(), { dir: Math.random() < 0.75 ? 1 : -1, delay: k * pace * 0.6 });
+      field.blow(leaves.pop(), { dir: heap === heaps.rest ? -1 : 1, delay: k * pace * 0.6 });
     }
   };
 
-  const length = (minutes) => (minutes % 60 === 0 ? plural(minutes / 60, 'hour') : `${Math.round(minutes)} minutes`);
-
   // Screen readers get the outcome once the dragging stops.
-  const status = $('#waiting-status');
+  const status = $('#worth-status');
   let saying = 0;
   const say = () => {
     clearTimeout(saying);
-    saying = setTimeout(() => { status.textContent = $('.outcome > :not([hidden])').textContent; }, 700);
+    saying = setTimeout(() => { status.textContent = $('.outcome', section).textContent; }, 700);
   };
 
   const update = () => {
-    const work = WORK / speed.value;
-    const days = desks.value * DAYS_PER_DESK;
-    const texts = {
-      work: length(work),
-      days: days ? plural(days, 'day') : 'none',
-      desks: days ? plural(Number(desks.value), 'desk') : 'no desks',
-      each: [' at all', ' and waits two days there'][desks.value] ?? ' and waits two days at each',
-    };
-    for (const dial of [speed, desks]) dial.style.setProperty('--p', (dial.value - dial.min) / (dial.max - dial.min));
-    speed.setAttribute('aria-valuetext', texts.work);
-    desks.setAttribute('aria-valuetext', texts.desks);
+    const total = made.value * QUARTERS;
+    const good = Math.round(total / ODDS[odds.value]);
+    const texts = { made: `${made.value} things`, odds: `1 in ${ODDS[odds.value]}`, good: `${good}`, rest: `${total - good}` };
+    for (const dial of [made, odds]) {
+      dial.style.setProperty('--p', (dial.value - dial.min) / (dial.max - dial.min));
+      dial.setAttribute('aria-valuetext', texts[dial.id]);
+    }
     for (const el of $$('[data-show]')) show(el, texts[el.dataset.show]);
-    $('#outcome-wait').hidden = days === 0;
-    $('#outcome-none').hidden = days > 0;
     if (!started) return;
-    setHeap(heaps.work, Math.max(1, Math.round(work / LEAF)));
-    setHeap(heaps.waiting, (days * DAY) / LEAF);
+    setHeap(heaps.good, good);
+    setHeap(heaps.rest, total - good);
   };
 
-  for (const dial of [speed, desks]) {
+  for (const dial of [made, odds]) {
     let last = Number(dial.value);
     let rest = 0;
     dial.addEventListener('input', () => {
@@ -332,36 +322,31 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
     });
   }
   update();
-  whenSeen($('.outcome'), () => { started = true; field.resize(); update(); }, 0.1);
+  whenSeen($('.outcome', section), () => { started = true; field.resize(); update(); }, 0.1);
 }
 
-/* ── Cut the steps: resolve the three comments and the steps they mark fall away ── */
+/* ── Measure the right things: resolve the three comments and the numbers they mark fall away ── */
 {
-  const demo = $('#process');
-  const body = $('.process-body', demo);
-  const steps = $$('.step', demo);
-  const notes = $$('.note', demo);
-  const result = $('.process-result', demo);
-  const total = $('#process-total');
-  const status = $('#process-status');
-  const field = new LeafField($('.leaves', demo), { colors: PALES, edge: GREEN, size: 28 });
-  field.listen(demo);
+  const report = $('#report');
+  const body = $('.report-body', report);
+  const entries = $$('.entry', report);
+  const notes = $$('.note', report);
+  const result = $('.report-result', report);
+  const total = $('#report-total');
+  const status = $('#report-status');
+  const field = new LeafField($('.leaves', report), { colors: PALES, edge: GREEN, size: 28 });
+  field.listen(report);
 
-  const wording = new Map(steps.map((step) => [step, $('.what', step).textContent]));
-  const left = () => steps.filter((step) => !step.hidden && !step.classList.contains('leaving'));
-  const tally = () => {
-    const days = left().reduce((sum, step) => sum + Number(step.dataset.days ?? 0), 0);
-    show(total, `${plural(left().length, 'step')}, ${plural(days, 'day')}`);
-  };
+  const left = () => entries.filter((entry) => !entry.hidden && !entry.classList.contains('leaving')).length;
 
-  // A few leaves come loose along the words of a step.
-  const shed = (step, i) => {
+  // A few leaves come loose along the words of an entry.
+  const shed = (entry, i) => {
     const origin = field.canvas.getBoundingClientRect();
-    const box = $('.what', step).getBoundingClientRect();
-    const text = $('.what', step).textContent;
-    for (let n = 0; n < Math.ceil(text.length / 7); n++) {
+    const box = $('.what', entry).getBoundingClientRect();
+    const text = $('.what', entry).textContent;
+    for (let n = 0; n < Math.ceil(text.length / 6); n++) {
       const x = box.left - origin.left + Math.random() * Math.min(box.width, text.length * 10);
-      const u = Math.min(0.97, Math.max(0.03, x / field.w + between(-0.1, 0.45)));
+      const u = Math.min(0.97, Math.max(0.03, x / field.w + between(-0.1, 0.55)));
       const lift = between(4, 10 + field.leaves.length * 0.8);
       const leaf = field.add({ place: (w, h) => [u * w, h - lift], flat: between(0.6, 0.95) });
       field.fall(leaf, { from: [x, box.top - origin.top + box.height / 2], delay: 0.05 + i * 0.09 + n * 0.02 });
@@ -374,38 +359,32 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
   };
 
   const resolve = async (note) => {
-    const name = note.dataset.finding;
     const button = $('button', note);
     if (button.disabled) return;
     button.disabled = true;
     body.style.minHeight = `${body.offsetHeight}px`; // the space that opens up stays open
 
-    const cut = steps.filter((step) => step.dataset.cut === name);
-    cut.forEach((step, i) => {
-      shed(step, i);
-      step.classList.add('leaving');
+    const cut = entries.filter((entry) => entry.dataset.cut === note.dataset.finding);
+    cut.forEach((entry, i) => {
+      shed(entry, i);
+      entry.classList.add('leaving');
       if (calm.matches) return;
-      $('.row', step).animate([
+      $('.row', entry).animate([
         { transform: 'none', opacity: 1 },
         { transform: `translate(${between(6, 24)}px, ${between(20, 38)}px) rotate(${between(-2, 4)}deg)`, opacity: 0 },
       ], { duration: 440, delay: i * 90, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)', fill: 'forwards' });
     });
-    for (const step of steps.filter((s) => s.dataset[name])) {
-      const what = $('.what', step);
-      what.textContent = step.dataset[name];
-      what.classList.add('fresh');
-    }
-    tally();
-    status.textContent = `${plural(cut.length, 'step')} removed, ${left().length} left.`;
+    show(total, `${left()} numbers`);
+    status.textContent = `${cut.length} numbers removed, ${left()} left.`;
 
     if (!calm.matches) {
       note.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
       await wait(240 + cut.length * 60);
     }
     await Promise.all(cut.map(fold));
-    for (const step of cut) {
-      step.hidden = true;
-      for (const animation of step.getAnimations({ subtree: true })) animation.cancel();
+    for (const entry of cut) {
+      entry.hidden = true;
+      for (const animation of entry.getAnimations({ subtree: true })) animation.cancel();
     }
 
     const next = notes.find((n) => !$('button', n).disabled);
@@ -413,7 +392,7 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
       if (document.activeElement === document.body || document.activeElement === button) $('button', next).focus({ preventScroll: true });
       return;
     }
-    if (notes.some((n) => !n.closest('.step').hidden)) return; // another comment is still folding away and will finish this
+    if (notes.some((n) => !n.closest('.entry').hidden)) return; // another comment is still folding away and will finish this
     result.hidden = false;
     status.textContent = $('p', result).textContent;
     if (!calm.matches) result.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
@@ -422,18 +401,16 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
   const reset = () => {
     for (const leaf of field.leaves) field.blow(leaf, { dir: 1, delay: Math.random() * 0.2 });
-    for (const [step, text] of wording) {
-      step.hidden = false;
-      step.classList.remove('leaving');
-      $('.what', step).textContent = text;
-      $('.what', step).classList.remove('fresh');
+    for (const entry of entries) {
+      entry.hidden = false;
+      entry.classList.remove('leaving');
     }
     for (const note of notes) $('button', note).disabled = false;
     result.hidden = true;
     body.style.minHeight = '';
     status.textContent = '';
-    tally();
-    if (!calm.matches) $('.steps', demo).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+    show(total, `${left()} numbers`);
+    if (!calm.matches) $('.entries', report).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
     $('button', notes[0]).focus({ preventScroll: true });
   };
 
@@ -441,75 +418,75 @@ const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
   $('button', result).addEventListener('click', reset);
 }
 
-/* ── Settle who decides: 24 requests fall until someone is allowed to decide them ── */
+/* ── Choose what's worth making: 24 ideas fall until a question stops them ── */
 {
-  const area = $('.levels-field');
-  const levels = $$('.level', area);
-  const result = $('#levels-result');
-  const DECIDED = [10, 7, 4]; // how many requests each level can settle
+  const area = $('.ideas-field');
+  const questions = $$('.question', area);
+  const result = $('#ideas-result');
+  const STOPS = [9, 6, 5]; // how many ideas each question stops
   const TOTAL = 24;
-  const TOP = levels.length;
+  const MADE = questions.length;
   const field = new LeafField($('.leaves', area), { colors: GREENS, edge: PAPER, onlayout: (f) => { f.size = f.w < 520 ? 25 : 32; } });
   field.listen(area);
 
-  const isOn = (level) => $('button', level).getAttribute('aria-checked') === 'true';
+  const isOn = (question) => $('button', question).getAttribute('aria-checked') === 'true';
 
-  // Each request knows which level can settle it, and has its own spot there and with the management team.
-  const requests = [];
-  DECIDED.forEach((count, level) => {
-    for (let i = 0; i < count; i++) requests.push({ level, u: (i + 0.5) / count });
+  // Each idea knows which question would stop it, and has its own spot there and among what gets made.
+  const ideas = [];
+  STOPS.forEach((count, question) => {
+    for (let i = 0; i < count; i++) ideas.push({ question, u: (i + 0.5) / count });
   });
-  while (requests.length < TOTAL) requests.push({ level: TOP });
-  requests.forEach((request, i) => { request.top = ((i * 7) % TOTAL + 0.5) / TOTAL; });
+  while (ideas.length < TOTAL) ideas.push({ question: MADE });
+  ideas.forEach((idea, i) => { idea.made = ((i * 7) % TOTAL + 0.5) / TOTAL; });
 
-  const spot = (request, level) => {
-    const atTop = level === TOP;
+  const spot = (idea, level) => {
+    const made = level === MADE;
     const nudge = between(-0.02, 0.02);
-    const lift = between(7, atTop ? 21 : 16);
+    const lift = between(7, made ? 21 : 16);
     return (w) => {
       // Stay clear of the labels on the left.
-      const from = atTop ? Math.max(160, w * 0.3) : Math.max(213, w * 0.38);
-      const u = atTop ? request.top : request.u;
-      const floor = atTop ? area.clientHeight : levels[level].offsetTop + levels[level].offsetHeight;
+      const from = made ? Math.max(116, w * 0.3) : Math.max(236, w * 0.38);
+      const u = made ? idea.made : idea.u;
+      const floor = made ? area.clientHeight : questions[level].offsetTop + questions[level].offsetHeight;
       return [from + (u + nudge) * (w - from - 16), floor - lift];
     };
   };
 
-  const send = (request, delay) => {
-    const level = request.level < TOP && isOn(levels[request.level]) ? request.level : TOP;
-    request.leaf = field.add({ place: spot(request, level), flat: between(0.6, 0.95) });
-    field.fall(request.leaf, { from: [request.leaf.x + between(-40, 40), -20], delay });
+  const send = (idea, delay) => {
+    const level = idea.question < MADE && isOn(questions[idea.question]) ? idea.question : MADE;
+    idea.leaf = field.add({ place: spot(idea, level), flat: between(0.6, 0.95) });
+    field.fall(idea.leaf, { from: [idea.leaf.x + between(-40, 40), -20], delay });
   };
 
   const report = () => {
-    const waiting = TOTAL - requests.filter((r) => r.level < TOP && isOn(levels[r.level])).length;
-    result.textContent = waiting === TOTAL
-      ? `All ${TOTAL} wait for the management team.`
-      : `${waiting} of ${TOTAL} wait for the management team. The rest are already done.`;
+    const wasted = ideas.filter((idea) => idea.question < MADE && !isOn(questions[idea.question])).length;
+    const made = wasted + ideas.filter((idea) => idea.question === MADE).length;
+    if (!wasted) result.textContent = `${made} of ${TOTAL} get made, and you’ll know whether they worked.`;
+    else result.textContent = `${made === TOTAL ? `All ${TOTAL}` : `${made} of ${TOTAL}`} get made. ${wasted} of them weren’t worth it.`;
   };
 
   let started = false;
   whenSeen(area, () => {
     started = true;
     field.resize();
-    requests.map((r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).forEach(([, r], i) => send(r, i * 0.06));
+    ideas.map((idea) => [Math.random(), idea]).sort((a, b) => a[0] - b[0]).forEach(([, idea], i) => send(idea, i * 0.06));
   }, 0.4);
 
-  levels.forEach((level, index) => {
-    const button = $('button', level);
+  questions.forEach((question, index) => {
+    const button = $('button', question);
     button.addEventListener('click', () => {
-      const on = !isOn(level);
+      const on = !isOn(question);
       button.setAttribute('aria-checked', on);
       report();
       if (!started) return;
-      requests.filter((r) => r.level === index).forEach((request, i) => {
-        const { leaf } = request;
+      ideas.filter((idea) => idea.question === index).forEach((idea, i) => {
+        const { leaf } = idea;
         if (on) {
           field.blow(leaf, { dir: 1, delay: i * 0.03 });
-          send(request, 0.25 + i * 0.06);
+          send(idea, 0.25 + i * 0.06);
         } else {
           const from = [leaf.px ?? leaf.x, leaf.py ?? leaf.y];
-          leaf.place = spot(request, TOP);
+          leaf.place = spot(idea, MADE);
           [leaf.x, leaf.y] = leaf.place(field.w, field.h);
           field.fall(leaf, { from, delay: 0.12 + i * 0.04, fade: false });
         }

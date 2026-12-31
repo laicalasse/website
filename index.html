@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Laicalasse: process design for companies and teams</title>
-<meta name="description" content="AI does the work in minutes. The approval still takes a week. We help companies and teams design their processes: who decides, what gets handed over, and which steps can go.">
+<title>Laicalasse: measuring the value of what your teams deliver</title>
+<meta name="description" content="AI helps you deliver more. Is it worth more? We help companies and teams measure the right things and design product development around what makes customers better off.">
 <link rel="canonical" href="https://laicalasse.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laicalasse.com/">
-<meta property="og:title" content="AI does the work in minutes. The approval still takes a week. We fix that.">
-<meta property="og:description" content="Laicalasse helps companies and teams design their processes: who decides, what gets handed over, and which steps can go.">
-<meta property="og:image" content="https://laicalasse.com/og-image.jpg?v=3">
+<meta property="og:title" content="AI helps you deliver more. Is it worth more? We help you find out.">
+<meta property="og:description" content="Laicalasse helps companies and teams measure the right things and design product development around what makes customers better off.">
+<meta property="og:image" content="https://laicalasse.com/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI does the work in minutes. The approval still takes a week. We fix that. Beside the words lies a large heap of leaves.">
+<meta property="og:image:alt" content="AI helps you deliver more. Is it worth more? We help you find out. Beside the words lies a large heap of leaves.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@laicalassehq">
 
@@ -24,10 +24,10 @@
 
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
-<script src="leaves.js?v=3" defer></script>
-<script src="script.js?v=3" defer></script>
+<script src="leaves.js?v=4" defer></script>
+<script src="script.js?v=4" defer></script>
 </head>
 <body>
 
@@ -61,12 +61,12 @@
   <canvas class="leaves" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>
-      <span class="claim" data-draft="AI now does most of the work in just minutes.">AI does the work in minutes.</span>
-      <span class="claim" data-draft="The final approval still takes about a week.">The approval still takes a week.</span>
-      <span class="answer">We fix that.</span>
+      <span class="claim" data-draft="AI now helps you to deliver so much more.">AI helps you deliver more.</span>
+      <span class="claim" data-draft="Is all of it actually worth any more?">Is it worth more?</span>
+      <span class="answer">We help you find out.</span>
     </h1>
     <div class="hero-foot">
-      <p class="lede">Laicalasse helps companies and teams design their processes: who decides, what gets handed over, and which steps can go. It’s the part you can’t just ask your AI to fix.</p>
+      <p class="lede">Laicalasse helps companies and teams design their product development around value: what to make, how to measure whether it works, and what to stop. It’s the part you can’t just ask your AI to do.</p>
       <p class="actions">
         <a class="button" href="#contact">Get in touch</a>
         <a class="text-link" href="#services">See what we do</a>
@@ -75,45 +75,43 @@
   </div>
 </section>
 
-<!-- Work versus waiting -->
-<section class="waiting" id="waiting" aria-labelledby="waiting-title">
+<!-- Delivered versus worth it -->
+<section class="worth" id="worth" aria-labelledby="worth-title">
   <canvas class="leaves" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="waiting-text">
-      <h2 id="waiting-title">Where does the time go?</h2>
-      <p class="evidence">In BCG’s 2026 survey of nearly 12,000 people, those at companies redesigning their processes were 24 percentage points more likely to report measurable results. Better AI tools alone added about 5. <a class="text-link" href="https://www.bcg.com/press/3june2026-ai-reshaping-jobs-faster-than-companies-reshaping-work" target="_blank" rel="noopener">BCG, AI at Work</a></p>
+    <div class="worth-text">
+      <h2 id="worth-title">How much of it counts?</h2>
+      <p class="evidence">In McKinsey’s 2026 survey, 80% of people using AI at work said it had made them more productive. Only 37% saw any effect on their company’s profit, about the same as a year before. <a class="text-link" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey</a></p>
+      <p class="evidence">When Microsoft tested its own ideas, a third worked, a third did nothing and a third made things worse. <a class="text-link" href="https://hbr.org/2017/09/the-surprising-power-of-online-experiments" target="_blank" rel="noopener">Harvard Business Review</a></p>
       <div class="dial">
-        <label for="speed"><span>With AI, six hours of work takes <span class="value" data-show="work">72 minutes</span>.</span></label>
-        <input type="range" id="speed" min="1" max="10" step="1" value="5" aria-valuetext="72 minutes" style="--p: 0.444">
+        <label for="made"><span>With AI, your teams deliver <span class="value" data-show="made">60 things</span> a quarter.</span></label>
+        <input type="range" id="made" min="10" max="100" step="10" value="60" aria-valuetext="60 things" style="--p: 0.556">
       </div>
       <div class="dial">
-        <label for="desks"><span>It still crosses <span class="value" data-show="desks">4 desks</span><span data-show="each"> and waits two days at each</span>.</span></label>
-        <input type="range" id="desks" min="0" max="6" step="1" value="4" aria-valuetext="4 desks" style="--p: 0.667">
+        <label for="odds"><span><span class="value" data-show="odds">1 in 3</span> makes a customer better off.</span></label>
+        <input type="range" id="odds" min="0" max="6" step="1" value="5" aria-valuetext="1 in 3" style="--p: 0.833">
       </div>
-      <p class="outcome">
-        <span id="outcome-wait">Someone waits <span class="value" data-show="days">8 days</span> for <span class="value" data-show="work">72 minutes</span> of work.</span>
-        <span id="outcome-none" hidden>Nobody waits. It’s done in <span class="value" data-show="work">72 minutes</span>, and you don’t need us.</span>
-      </p>
-      <p class="caption">Each leaf is a quarter of an hour.</p>
-      <p class="sr-only" id="waiting-status" role="status"></p>
+      <p class="outcome">After a year, <span class="value" data-show="good">80</span> things made a difference. The other <span class="value" data-show="rest">160</span> still need looking after.</p>
+      <p class="caption">Each leaf is one thing you delivered.</p>
+      <p class="sr-only" id="worth-status" role="status"></p>
     </div>
   </div>
 </section>
 <div class="ground" aria-hidden="true">
-  <p>Work <span class="value" data-show="work">72 minutes</span></p>
-  <p class="of-waiting">Waiting <span class="value" data-show="days">8 days</span></p>
+  <p class="at-good">Made a difference <span class="value" data-show="good">80</span></p>
+  <p class="at-rest">Still needs looking after <span class="value" data-show="rest">160</span></p>
 </div>
 
 <!-- What to ask your AI, and what to ask us -->
 <section class="ask" aria-labelledby="ask-title">
   <div class="wrap">
     <h2 id="ask-title">Ask your AI first</h2>
-    <p class="intro">If it can fix the problem, you don’t need us. We do the part it can’t.</p>
+    <p class="intro">If it can do the job, you don’t need us. We do the part it can’t.</p>
     <ul class="pairs">
-      <li>Your AI can summarise the meeting. <strong>We ask why you still have it.</strong></li>
-      <li>Your AI can fill in the form. <strong>We find out who reads it.</strong></li>
+      <li>Your AI can make ten versions. <strong>We find out if anyone needs one.</strong></li>
+      <li>Your AI can build the dashboard. <strong>We settle which numbers belong on it.</strong></li>
+      <li>Your AI can summarise the feedback. <strong>We get you talking to the customer.</strong></li>
       <li>Your AI can draw the process. <strong>We get four departments to agree to it.</strong></li>
-      <li>Your AI can draft the decision. <strong>We settle who gets to make it.</strong></li>
     </ul>
   </div>
 </section>
@@ -125,96 +123,96 @@
 
     <article class="service">
       <div class="service-text">
-        <h3>Cut the steps</h3>
-        <p>We follow one piece of work from start to finish and sit down with everyone who touches it. Then we take out the steps nobody needs.</p>
-        <p>Spotting them is the easy part. Getting people to let go of them is what we’re for.</p>
+        <h3>Measure the right things</h3>
+        <p>Most reports count what was delivered. We help you choose the few numbers that show whether a customer is better off, and drop the rest.</p>
+        <p>If a number can’t change a decision, it doesn’t belong in the report.</p>
       </div>
-      <div class="exhibit process" id="process">
-        <div class="process-bar">
-          <span>How to buy a €400 chair</span>
-          <span class="process-total" id="process-total">10 steps, 11 days</span>
+      <div class="exhibit report" id="report">
+        <div class="report-bar">
+          <span>Example: this month’s report</span>
+          <span class="report-total" id="report-total">10 numbers</span>
         </div>
-        <div class="process-body">
+        <div class="report-body">
           <canvas class="leaves" aria-hidden="true"></canvas>
-          <ol class="steps">
-            <li class="step"><div class="row"><span class="what">Fill in the request form</span></div></li>
-            <li class="step" data-days="1" data-checks="Team lead decides"><div class="row"><span class="what">Team lead approves</span><span class="when">1 day</span></div></li>
-            <li class="step" data-days="2" data-cut="checks"><div class="row"><span class="what">Department head approves</span><span class="when">2 days</span></div></li>
-            <li class="step" data-days="2" data-cut="checks"><div class="row"><span class="what">Finance approves</span><span class="when">2 days</span></div>
-              <div class="note" data-finding="checks">
+          <ol class="entries">
+            <li class="entry" data-cut="busy"><div class="row"><span class="what">Tasks finished</span><span class="when">+140%</span></div></li>
+            <li class="entry" data-cut="busy"><div class="row"><span class="what">Things delivered</span><span class="when">+90%</span></div></li>
+            <li class="entry" data-cut="busy"><div class="row"><span class="what">Hours saved with AI</span><span class="when">+60%</span></div>
+              <div class="note" data-finding="busy">
                 <svg aria-hidden="true"><use href="#leaf"/></svg>
-                <p id="note-checks">Both approve what the team lead has already approved.</p>
-                <button type="button" aria-describedby="note-checks">Remove</button>
+                <p id="note-busy">These show how busy you are.</p>
+                <button type="button" aria-describedby="note-busy">Remove</button>
               </div>
             </li>
-            <li class="step" data-days="4" data-cut="meeting"><div class="row"><span class="what">Wait for Thursday’s meeting</span><span class="when">4 days</span></div></li>
-            <li class="step" data-cut="meeting"><div class="row"><span class="what">Management team approves</span></div>
-              <div class="note" data-finding="meeting">
+            <li class="entry" data-cut="cheap"><div class="row"><span class="what">Documents written</span><span class="when">+310%</span></div></li>
+            <li class="entry" data-cut="cheap"><div class="row"><span class="what">Presentations made</span><span class="when">+220%</span></div>
+              <div class="note" data-finding="cheap">
                 <svg aria-hidden="true"><use href="#leaf"/></svg>
-                <p id="note-meeting">Six people in a meeting, for one chair.</p>
-                <button type="button" aria-describedby="note-meeting">Remove</button>
+                <p id="note-cheap">AI can double these overnight.</p>
+                <button type="button" aria-describedby="note-cheap">Remove</button>
               </div>
             </li>
-            <li class="step" data-days="1" data-cut="habit"><div class="row"><span class="what">Print the form and sign it</span><span class="when">1 day</span></div></li>
-            <li class="step" data-cut="habit"><div class="row"><span class="what">Finance emails the team lead</span></div></li>
-            <li class="step" data-days="1" data-cut="habit"><div class="row"><span class="what">Team lead emails you</span><span class="when">1 day</span></div>
-              <div class="note" data-finding="habit">
+            <li class="entry" data-cut="idle"><div class="row"><span class="what">Website visits</span><span class="when">+45%</span></div></li>
+            <li class="entry" data-cut="idle"><div class="row"><span class="what">Followers</span><span class="when">+30%</span></div>
+              <div class="note" data-finding="idle">
                 <svg aria-hidden="true"><use href="#leaf"/></svg>
-                <p id="note-habit">Nobody remembers why we do this.</p>
-                <button type="button" aria-describedby="note-habit">Remove</button>
+                <p id="note-idle">Nobody has ever decided anything with these.</p>
+                <button type="button" aria-describedby="note-idle">Remove</button>
               </div>
             </li>
-            <li class="step"><div class="row"><span class="what">Order the chair</span></div></li>
+            <li class="entry"><div class="row"><span class="what">Customers who come back</span><span class="when flat">no change</span></div></li>
+            <li class="entry"><div class="row"><span class="what">Problems solved first time</span><span class="when flat">no change</span></div></li>
+            <li class="entry"><div class="row"><span class="what">Earned per customer</span><span class="when flat">no change</span></div></li>
           </ol>
-          <div class="process-result" hidden>
-            <p>10 steps became 3, and one person decides.</p>
-            <button type="button" class="text-link">Put it back</button>
+          <div class="report-result" hidden>
+            <p>Seven numbers went up. The three that matter didn’t move.</p>
+            <button type="button" class="text-link">Put them back</button>
           </div>
         </div>
-        <p class="sr-only" id="process-status" role="status"></p>
+        <p class="sr-only" id="report-status" role="status"></p>
       </div>
     </article>
 
     <article class="service">
       <div class="service-text">
-        <h3>Settle who decides</h3>
-        <p>For each kind of decision, we agree with you who makes it: the AI, the team, the team lead or the management team. After that, it stops travelling.</p>
-        <p>Switch a rule off to see what lands on the management team.</p>
+        <h3>Choose what’s worth making</h3>
+        <p>AI makes it so cheap to say yes that everything gets made. We design product development with you, so an idea has to earn its place before anyone spends real time on it.</p>
+        <p>Switch a question off to see what gets made anyway.</p>
       </div>
-      <div class="exhibit levels" id="levels">
-        <p class="levels-from">24 requests this week</p>
-        <div class="levels-field" role="group" aria-label="Who decides what">
+      <div class="exhibit ideas" id="ideas">
+        <p class="ideas-from">24 ideas this quarter</p>
+        <div class="ideas-field" role="group" aria-label="Questions every idea has to answer">
           <canvas class="leaves" aria-hidden="true"></canvas>
-          <div class="level"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>AI handles it <small>routine requests</small></span></button></div>
-          <div class="level"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>Team decides <small>easy to undo</small></span></button></div>
-          <div class="level"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>Team lead decides <small>under €1,000</small></span></button></div>
-          <p class="levels-top">Management team</p>
+          <div class="question"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>Who needs it? <small>ask a customer</small></span></button></div>
+          <div class="question"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>How would we know? <small>pick the number first</small></span></button></div>
+          <div class="question"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>Did it work small? <small>test before you make it</small></span></button></div>
+          <p class="ideas-made">Gets made</p>
         </div>
-        <p class="levels-result" id="levels-result" aria-live="polite">3 of 24 wait for the management team. The rest are already done.</p>
+        <p class="ideas-result" id="ideas-result" aria-live="polite">4 of 24 get made, and you’ll know whether they worked.</p>
       </div>
     </article>
 
     <article class="service">
       <div class="service-text">
-        <h3>Make it stick</h3>
-        <p>A new process on paper changes nothing. We work alongside your people until the new way is the normal way.</p>
+        <h3>Make it the way you work</h3>
+        <p>Good questions don’t survive a busy week on their own. We build them into your process with your people: who decides, when you look at the numbers, and what happens next.</p>
       </div>
       <dl class="exhibit shift">
         <div>
-          <dt>The weekly meeting</dt>
-          <dd><del>Everyone gives an update.</del> <ins>We decide what nobody could decide alone.</ins></dd>
+          <dt>Planning</dt>
+          <dd><del>What can we finish this quarter?</del> <ins>What should be better for a customer by then?</ins></dd>
         </div>
         <div>
-          <dt>When work gets stuck</dt>
-          <dd><del>Someone should look into it.</del> <ins>It has one name on it.</ins></dd>
+          <dt>Done</dt>
+          <dd><del>It’s delivered.</del> <ins>It worked, and we can show it.</ins></dd>
         </div>
         <div>
-          <dt>When the AI gets it wrong</dt>
-          <dd><del>The AI did that.</del> <ins>I signed it off. That one’s mine.</ins></dd>
+          <dt>When AI saves you a day</dt>
+          <dd><del>Make more.</del> <ins>Talk to a customer.</ins></dd>
         </div>
         <div>
-          <dt>After a mistake</dt>
-          <dd><del>Add another check.</del> <ins>Fix the step, or drop it.</ins></dd>
+          <dt>When it isn’t working</dt>
+          <dd><del>We’ve come this far.</del> <ins>We stop, and say so.</ins></dd>
         </div>
       </dl>
     </article>
@@ -227,11 +225,11 @@
     <h2 id="principles-title">How we work</h2>
     <div class="principle">
       <h3>Subtract first</h3>
-      <p>Every step, form and meeting has to answer one question: would removing it make things worse? If the answer is unclear, it goes.</p>
+      <p>Every product, report and meeting has to answer one question: would a customer miss it? If the answer is unclear, it goes.</p>
     </div>
     <div class="principle">
       <h3>Prove it</h3>
-      <p>We try a new process with one team first and measure how long things take. It only spreads if it beats the old one.</p>
+      <p>Before anything gets made, we agree what should change and how you’d see it. Afterwards, we go back and look.</p>
     </div>
     <div class="principle">
       <h3>Hand it over</h3>
@@ -244,7 +242,7 @@
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <canvas class="leaves" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2 id="contact-title">Tell us what’s stuck. <span>We’ll tell you what to remove.</span></h2>
+    <h2 id="contact-title">Show us what you deliver. <span>We’ll show you what it’s worth.</span></h2>
     <p class="mail"><a href="mailto:hello@laicalasse.com">hello@laicalasse.com</a></p>
     <button class="copy" type="button">Copy address</button>
   </div>
@@ -256,7 +254,7 @@
   <div class="wrap">
     <p class="footer-brand">
       <svg aria-hidden="true"><use href="#leaf"/></svg>
-      Fewer steps, stronger teams, zero waste
+      Real value, stronger teams, zero waste
     </p>
     <ul>
       <li><a class="text-link" href="https://www.linkedin.com/company/laicalasse" target="_blank" rel="noopener">LinkedIn</a></li>
