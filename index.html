@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Laicalasse: code audits and review for teams that use AI</title>
-<meta name="description" content="AI writes more code than your team can review. We remove the code you don’t need, set up review that keeps pace, and shape your engineering team around it.">
+<title>Laicalasse: process design for companies and teams</title>
+<meta name="description" content="AI does the work in minutes. The approval still takes a week. We help companies and teams design their processes: who decides, what gets handed over, and which steps can go.">
 <link rel="canonical" href="https://laicalasse.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laicalasse.com/">
-<meta property="og:title" content="AI writes more code than your team can review. We fix that.">
-<meta property="og:description" content="Laicalasse is an engineering studio. We remove the code you don’t need, set up review that keeps pace, and shape your engineering team around it.">
-<meta property="og:image" content="https://laicalasse.com/og-image.jpg">
+<meta property="og:title" content="AI does the work in minutes. The approval still takes a week. We fix that.">
+<meta property="og:description" content="Laicalasse helps companies and teams design their processes: who decides, what gets handed over, and which steps can go.">
+<meta property="og:image" content="https://laicalasse.com/og-image.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI writes more code than your team can review. We fix that. Beside the words lies a large heap of leaves.">
+<meta property="og:image:alt" content="AI does the work in minutes. The approval still takes a week. We fix that. Beside the words lies a large heap of leaves.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@laicalassehq">
 
@@ -24,10 +24,10 @@
 
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
-<script src="leaves.js?v=2" defer></script>
-<script src="script.js?v=2" defer></script>
+<script src="leaves.js?v=3" defer></script>
+<script src="script.js?v=3" defer></script>
 </head>
 <body>
 
@@ -61,11 +61,12 @@
   <canvas class="leaves" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>
-      <span class="claim" data-draft="AI now writes significantly more code than your busy engineering team can ever realistically review.">AI writes more code than your team can review.</span>
+      <span class="claim" data-draft="AI now does most of the work in just minutes.">AI does the work in minutes.</span>
+      <span class="claim" data-draft="The final approval still takes about a week.">The approval still takes a week.</span>
       <span class="answer">We fix that.</span>
     </h1>
     <div class="hero-foot">
-      <p class="lede">Laicalasse is an engineering studio. We remove the code you don’t need, set up review that keeps pace with coding agents, and shape your team around it.</p>
+      <p class="lede">Laicalasse helps companies and teams design their processes: who decides, what gets handed over, and which steps can go. It’s the part you can’t just ask your AI to fix.</p>
       <p class="actions">
         <a class="button" href="#contact">Get in touch</a>
         <a class="text-link" href="#services">See what we do</a>
@@ -74,25 +75,46 @@
   </div>
 </section>
 
-<!-- Review backlog -->
-<section class="backlog" id="backlog" aria-labelledby="backlog-title">
+<!-- Work versus waiting -->
+<section class="waiting" id="waiting" aria-labelledby="waiting-title">
   <canvas class="leaves" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="backlog-text">
-      <h2 id="backlog-title">How much goes in unread?</h2>
-      <p class="evidence">In a 2026 survey of 377 engineers and engineering leaders, 45% called review their biggest bottleneck. Only 14% had clear, consistent standards for reviewing AI-written code. <a class="text-link" href="https://leaddev.com/the-ai-code-review-report-2026/" target="_blank" rel="noopener">LeadDev survey, sponsored by CodeRabbit</a></p>
+    <div class="waiting-text">
+      <h2 id="waiting-title">Where does the time go?</h2>
+      <p class="evidence">In BCG’s 2026 survey of nearly 12,000 people, those at companies redesigning their processes were 24 percentage points more likely to report measurable results. Better AI tools alone added about 5. <a class="text-link" href="https://www.bcg.com/press/3june2026-ai-reshaping-jobs-faster-than-companies-reshaping-work" target="_blank" rel="noopener">BCG, AI at Work</a></p>
       <div class="dial">
-        <label for="opened">Your team opens <span class="value" id="opened-value">60</span> pull requests a week.</label>
-        <input type="range" id="opened" min="10" max="100" step="5" value="60" style="--p: 0.556">
+        <label for="speed"><span>With AI, six hours of work takes <span class="value" data-show="work">72 minutes</span>.</span></label>
+        <input type="range" id="speed" min="1" max="10" step="1" value="5" aria-valuetext="72 minutes" style="--p: 0.444">
       </div>
       <div class="dial">
-        <label for="reviewed">It can properly review <span class="value" id="reviewed-value">35</span> a week.</label>
-        <input type="range" id="reviewed" min="0" max="100" step="5" value="35" style="--p: 0.35">
+        <label for="desks"><span>It still crosses <span class="value" data-show="desks">4 desks</span><span data-show="each"> and waits two days at each</span>.</span></label>
+        <input type="range" id="desks" min="0" max="6" step="1" value="4" aria-valuetext="4 desks" style="--p: 0.667">
       </div>
-      <p class="backlog-result"><span id="backlog-some">After three months, <span class="value" id="backlog-count">325</span> changes are in your code that nobody has properly read.</span><span id="backlog-none" hidden>Your team can read everything it merges. You may not need us yet.</span></p>
-      <p class="caption" id="backlog-caption">Each leaf is one of those changes.</p>
-      <p class="sr-only" id="backlog-status" role="status"></p>
+      <p class="outcome">
+        <span id="outcome-wait">Someone waits <span class="value" data-show="days">8 days</span> for <span class="value" data-show="work">72 minutes</span> of work.</span>
+        <span id="outcome-none" hidden>Nobody waits. It’s done in <span class="value" data-show="work">72 minutes</span>, and you don’t need us.</span>
+      </p>
+      <p class="caption">Each leaf is a quarter of an hour.</p>
+      <p class="sr-only" id="waiting-status" role="status"></p>
     </div>
+  </div>
+</section>
+<div class="ground" aria-hidden="true">
+  <p>Work <span class="value" data-show="work">72 minutes</span></p>
+  <p class="of-waiting">Waiting <span class="value" data-show="days">8 days</span></p>
+</div>
+
+<!-- What to ask your AI, and what to ask us -->
+<section class="ask" aria-labelledby="ask-title">
+  <div class="wrap">
+    <h2 id="ask-title">Ask your AI first</h2>
+    <p class="intro">If it can fix the problem, you don’t need us. We do the part it can’t.</p>
+    <ul class="pairs">
+      <li>Your AI can summarise the meeting. <strong>We ask why you still have it.</strong></li>
+      <li>Your AI can fill in the form. <strong>We find out who reads it.</strong></li>
+      <li>Your AI can draw the process. <strong>We get four departments to agree to it.</strong></li>
+      <li>Your AI can draft the decision. <strong>We settle who gets to make it.</strong></li>
+    </ul>
   </div>
 </section>
 
@@ -103,112 +125,96 @@
 
     <article class="service">
       <div class="service-text">
-        <h3>Codebase audit</h3>
-        <p>We read your code and find what shouldn’t be there: the same function written twice, errors that get hidden, code that nothing calls. Then we take it out.</p>
-        <p>The price is fixed and agreed before we start.</p>
+        <h3>Cut the steps</h3>
+        <p>We follow one piece of work from start to finish and sit down with everyone who touches it. Then we take out the steps nobody needs.</p>
+        <p>Spotting them is the easy part. Getting people to let go of them is what we’re for.</p>
       </div>
-      <div class="exhibit pr" id="pr">
-        <div class="pr-bar">
-          <span>An agent wrote this</span>
-          <span class="pr-count"><span id="pr-lines">24</span> lines</span>
+      <div class="exhibit process" id="process">
+        <div class="process-bar">
+          <span>How to buy a €400 chair</span>
+          <span class="process-total" id="process-total">10 steps, 11 days</span>
         </div>
-        <div class="pr-body">
+        <div class="process-body">
           <canvas class="leaves" aria-hidden="true"></canvas>
-          <pre class="code"><code>
-            <span class="line" data-duplicate="export async function get(path) {">export async function getUser(id) {</span>
-            <span class="line i1" data-cut="errors">try {</span>
-            <span class="line i2" data-cut="duplicate">const url = `/api/users/${id}`;</span>
-            <span class="line i2" data-duplicate="const res = await fetch(`/api/${path}`);">const res = await fetch(url);</span>
-            <span class="line i2" data-add="errors" hidden>if (!res.ok) throw new ApiError(res);</span>
-            <span class="line i2" data-errors="return res.json();">return await res.json();</span>
-            <span class="line i1" data-cut="errors">} catch (error) {</span>
-            <span class="line i2" data-cut="errors">console.error(error);</span>
-            <span class="line i2" data-cut="errors">return null;</span>
-            <span class="line i1" data-cut="errors">}</span>
-            <span class="line">}</span>
-          </code></pre>
-          <div class="note" data-finding="errors">
-            <svg aria-hidden="true"><use href="#leaf"/></svg>
-            <p id="note-errors">This hides the failure. The caller gets null and no reason.</p>
-            <button type="button" aria-describedby="note-errors">Remove</button>
-          </div>
-          <pre class="code"><code>
-            <span class="line blank" data-cut="duplicate"></span>
-            <span class="line" data-cut="duplicate">export async function getOrder(id) {</span>
-            <span class="line i1" data-cut="duplicate">try {</span>
-            <span class="line i2" data-cut="duplicate">const url = `/api/orders/${id}`;</span>
-            <span class="line i2" data-cut="duplicate">const res = await fetch(url);</span>
-            <span class="line i2" data-cut="duplicate">return await res.json();</span>
-            <span class="line i1" data-cut="duplicate">} catch (error) {</span>
-            <span class="line i2" data-cut="duplicate">console.error(error);</span>
-            <span class="line i2" data-cut="duplicate">return null;</span>
-            <span class="line i1" data-cut="duplicate">}</span>
-            <span class="line" data-cut="duplicate">}</span>
-          </code></pre>
-          <div class="note" data-finding="duplicate">
-            <svg aria-hidden="true"><use href="#leaf"/></svg>
-            <p id="note-duplicate">Same function as getUser, with a different address.</p>
-            <button type="button" aria-describedby="note-duplicate">Remove</button>
-          </div>
-          <pre class="code"><code>
-            <span class="line blank" data-cut="unused"></span>
-            <span class="line" data-cut="unused">// Kept for backwards compatibility</span>
-            <span class="line" data-cut="unused" data-duplicate="export const fetchUser = get;">export const fetchUser = getUser;</span>
-          </code></pre>
-          <div class="note" data-finding="unused">
-            <svg aria-hidden="true"><use href="#leaf"/></svg>
-            <p id="note-unused">Nothing calls this.</p>
-            <button type="button" aria-describedby="note-unused">Remove</button>
-          </div>
-          <div class="pr-result" hidden>
-            <p>24 lines became 5, and a failed request now says so.</p>
+          <ol class="steps">
+            <li class="step"><div class="row"><span class="what">Fill in the request form</span></div></li>
+            <li class="step" data-days="1" data-checks="Team lead decides"><div class="row"><span class="what">Team lead approves</span><span class="when">1 day</span></div></li>
+            <li class="step" data-days="2" data-cut="checks"><div class="row"><span class="what">Department head approves</span><span class="when">2 days</span></div></li>
+            <li class="step" data-days="2" data-cut="checks"><div class="row"><span class="what">Finance approves</span><span class="when">2 days</span></div>
+              <div class="note" data-finding="checks">
+                <svg aria-hidden="true"><use href="#leaf"/></svg>
+                <p id="note-checks">Both approve what the team lead has already approved.</p>
+                <button type="button" aria-describedby="note-checks">Remove</button>
+              </div>
+            </li>
+            <li class="step" data-days="4" data-cut="meeting"><div class="row"><span class="what">Wait for Thursday’s meeting</span><span class="when">4 days</span></div></li>
+            <li class="step" data-cut="meeting"><div class="row"><span class="what">Management team approves</span></div>
+              <div class="note" data-finding="meeting">
+                <svg aria-hidden="true"><use href="#leaf"/></svg>
+                <p id="note-meeting">Six people in a meeting, for one chair.</p>
+                <button type="button" aria-describedby="note-meeting">Remove</button>
+              </div>
+            </li>
+            <li class="step" data-days="1" data-cut="habit"><div class="row"><span class="what">Print the form and sign it</span><span class="when">1 day</span></div></li>
+            <li class="step" data-cut="habit"><div class="row"><span class="what">Finance emails the team lead</span></div></li>
+            <li class="step" data-days="1" data-cut="habit"><div class="row"><span class="what">Team lead emails you</span><span class="when">1 day</span></div>
+              <div class="note" data-finding="habit">
+                <svg aria-hidden="true"><use href="#leaf"/></svg>
+                <p id="note-habit">Nobody remembers why we do this.</p>
+                <button type="button" aria-describedby="note-habit">Remove</button>
+              </div>
+            </li>
+            <li class="step"><div class="row"><span class="what">Order the chair</span></div></li>
+          </ol>
+          <div class="process-result" hidden>
+            <p>10 steps became 3, and one person decides.</p>
             <button type="button" class="text-link">Put it back</button>
           </div>
         </div>
-        <p class="sr-only" id="pr-status" role="status"></p>
+        <p class="sr-only" id="process-status" role="status"></p>
       </div>
     </article>
 
     <article class="service">
       <div class="service-text">
-        <h3>Review setup</h3>
-        <p>We write down what your team accepts, turn most of it into automatic checks, and leave people the decisions that need judgement.</p>
-        <p class="hint">Switch a check off to see what lands on your team.</p>
+        <h3>Settle who decides</h3>
+        <p>For each kind of decision, we agree with you who makes it: the AI, the team, the team lead or the management team. After that, it stops travelling.</p>
+        <p>Switch a rule off to see what lands on the management team.</p>
       </div>
-      <div class="exhibit gates" id="gates">
-        <p class="gates-from">24 changes from an agent</p>
-        <div class="gates-field" role="group" aria-label="Automatic checks">
+      <div class="exhibit levels" id="levels">
+        <p class="levels-from">24 requests this week</p>
+        <div class="levels-field" role="group" aria-label="Who decides what">
           <canvas class="leaves" aria-hidden="true"></canvas>
-          <div class="gate"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span>Tests</button></div>
-          <div class="gate"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span>Duplicate check</button></div>
-          <div class="gate"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span>Your standards</button></div>
-          <p class="gates-team">Your team</p>
+          <div class="level"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>AI handles it <small>routine requests</small></span></button></div>
+          <div class="level"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>Team decides <small>easy to undo</small></span></button></div>
+          <div class="level"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span><span>Team lead decides <small>under €1,000</small></span></button></div>
+          <p class="levels-top">Management team</p>
         </div>
-        <p class="gates-result" id="gates-result" aria-live="polite">8 of 24 need a person. The rest go back to the agent.</p>
+        <p class="levels-result" id="levels-result" aria-live="polite">3 of 24 wait for the management team. The rest are already done.</p>
       </div>
     </article>
 
     <article class="service">
       <div class="service-text">
-        <h3>Team redesign</h3>
-        <p>When agents write most of the code, you need different things from engineers. We rework roles, hiring and interviews with you, starting with the people you already have.</p>
+        <h3>Make it stick</h3>
+        <p>A new process on paper changes nothing. We work alongside your people until the new way is the normal way.</p>
       </div>
       <dl class="exhibit shift">
         <div>
-          <dt>Interview question</dt>
-          <dd><del>Reverse a linked list.</del> <ins>An agent wrote this change. What would you send back?</ins></dd>
+          <dt>The weekly meeting</dt>
+          <dd><del>Everyone gives an update.</del> <ins>We decide what nobody could decide alone.</ins></dd>
         </div>
         <div>
-          <dt>Approving a change</dt>
-          <dd><del>Looks good to me.</del> <ins>I ran it, and I can explain it.</ins></dd>
+          <dt>When work gets stuck</dt>
+          <dd><del>Someone should look into it.</del> <ins>It has one name on it.</ins></dd>
         </div>
         <div>
-          <dt>What senior means</dt>
-          <dd><del>Writes the most code.</del> <ins>Knows what to leave out.</ins></dd>
+          <dt>When the AI gets it wrong</dt>
+          <dd><del>The AI did that.</del> <ins>I signed it off. That one’s mine.</ins></dd>
         </div>
         <div>
-          <dt>When it breaks</dt>
-          <dd><del>The agent wrote that part.</del> <ins>That one’s mine.</ins></dd>
+          <dt>After a mistake</dt>
+          <dd><del>Add another check.</del> <ins>Fix the step, or drop it.</ins></dd>
         </div>
       </dl>
     </article>
@@ -221,15 +227,15 @@
     <h2 id="principles-title">How we work</h2>
     <div class="principle">
       <h3>Subtract first</h3>
-      <p>Every feature, process and meeting has to answer one question: would removing it make things worse? If the answer is unclear, it goes.</p>
+      <p>Every step, form and meeting has to answer one question: would removing it make things worse? If the answer is unclear, it goes.</p>
     </div>
     <div class="principle">
       <h3>Prove it</h3>
-      <p>Code that looks right is cheap now. We go by tests and measurements, for software and for hiring.</p>
+      <p>We try a new process with one team first and measure how long things take. It only spreads if it beats the old one.</p>
     </div>
     <div class="principle">
       <h3>Hand it over</h3>
-      <p>The standards, the checks and the habits stay with your team. If you still need us every week, we haven’t finished.</p>
+      <p>Your people design it with us, so it’s theirs when we go. If you still need us every week, we haven’t finished.</p>
     </div>
   </div>
 </section>
@@ -238,7 +244,7 @@
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <canvas class="leaves" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h2 id="contact-title">Tell us what’s broken. <span>We’ll tell you what to remove.</span></h2>
+    <h2 id="contact-title">Tell us what’s stuck. <span>We’ll tell you what to remove.</span></h2>
     <p class="mail"><a href="mailto:hello@laicalasse.com">hello@laicalasse.com</a></p>
     <button class="copy" type="button">Copy address</button>
   </div>
@@ -250,7 +256,7 @@
   <div class="wrap">
     <p class="footer-brand">
       <svg aria-hidden="true"><use href="#leaf"/></svg>
-      Sharp systems, stronger teams, zero waste
+      Fewer steps, stronger teams, zero waste
     </p>
     <ul>
       <li><a class="text-link" href="https://www.linkedin.com/company/laicalasse" target="_blank" rel="noopener">LinkedIn</a></li>

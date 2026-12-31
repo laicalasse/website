@@ -1,5 +1,5 @@
 // A canvas of leaves that fall, rest, rustle and blow away.
-// On this site a leaf stands for something that was removed, or that still needs a person to look at it.
+// On this site a leaf stands for something that was removed, or that is still waiting for someone.
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const between = (a, b) => a + Math.random() * (b - a);

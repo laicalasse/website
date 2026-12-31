@@ -36,15 +36,22 @@ const GREEN = '#0B3D2E';
 {
   const hero = $('.hero');
   const title = $('h1', hero);
-  const claim = $('.claim', title);
+  const claims = $$('.claim', title);
   const answer = $('.answer', title);
   const foot = $('.hero-foot', hero);
   const field = new LeafField($('.leaves', hero), { colors: GREENS, edge: PAPER, size: 34 });
   field.listen(hero);
 
-  const kept = claim.textContent.trim().split(/\s+/);
-  const isKept = [];
-  for (const word of claim.dataset.draft.split(' ')) isKept.push([word, word === kept[isKept.filter(([, k]) => k).length]]);
+  // For each sentence, the words of its draft and whether each one survives.
+  const drafts = claims.map((claim) => {
+    const kept = claim.textContent.trim().split(/\s+/);
+    let next = 0;
+    return claim.dataset.draft.split(' ').map((word) => {
+      const keep = word === kept[next];
+      if (keep) next += 1;
+      return { word, keep };
+    });
+  });
 
   // Leaves lie along the bottom edge, drifting right of where they started.
   const drop = (x, y, delay) => {
@@ -67,7 +74,7 @@ const GREEN = '#0B3D2E';
   const settle = () => {
     // Without the animation, the leaves are simply already there.
     field.resize();
-    const cut = isKept.filter(([, k]) => !k).flatMap(([word]) => Array(Math.ceil(word.length / 4)).fill(0));
+    const cut = drafts.flat().filter((d) => !d.keep).flatMap((d) => Array(Math.ceil(d.word.length / 4)).fill(0));
     for (const _ of cut) drop(between(0.05, 0.6) * field.w, 0, 0);
     for (const leaf of field.leaves) leaf.mode = 'rest';
   };
@@ -85,12 +92,17 @@ const GREEN = '#0B3D2E';
     const draft = document.createElement('span');
     draft.className = 'draft';
     draft.setAttribute('aria-hidden', 'true');
-    const words = isKept.map(([word, keep]) => {
-      const span = document.createElement('span');
-      span.textContent = word;
-      span.style.opacity = 0;
-      draft.append(span, ' ');
-      return { span, keep };
+    const words = drafts.flatMap((sentence) => {
+      const line = document.createElement('span');
+      line.className = 'draft-line';
+      draft.append(line);
+      return sentence.map(({ word, keep }) => {
+        const span = document.createElement('span');
+        span.textContent = word;
+        span.style.opacity = 0;
+        line.append(span, ' ');
+        return { span, keep };
+      });
     });
     title.append(draft);
 
@@ -155,7 +167,7 @@ const GREEN = '#0B3D2E';
     if (stopped) return;
 
     // 4. What is left closes up into the sentence it should have been.
-    const targets = wordBoxes(claim);
+    const targets = claims.flatMap(wordBoxes);
     const moves = words.filter((w) => w.keep).map(({ span }, i) => {
       const range = document.createRange();
       range.selectNodeContents(span);
@@ -195,18 +207,29 @@ const whenSeen = (el, run, threshold = 0.35) => {
   observer.observe(el);
 };
 
-/* ── Review backlog: one leaf for every change merged unread in a quarter ── */
+/* ── Set a value, with a small nudge so the eye catches what changed ── */
+const show = (el, text) => {
+  if (el.textContent === text) return;
+  el.textContent = text;
+  if (!calm.matches) el.animate([{ opacity: 0.2, transform: 'translateY(0.22em)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+};
+const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+/* ── Work versus waiting: AI shrinks the small heap, fewer desks shrink the large one ── */
 {
-  const section = $('.backlog');
-  const opened = $('#opened');
-  const reviewed = $('#reviewed');
-  const WEEKS = 13;
-  const MAX = WEEKS * Number(opened.max);
-  const pile = [];
-  let spots = [];
+  const section = $('.waiting');
+  const ground = $('.ground');
+  const speed = $('#speed');
+  const desks = $('#desks');
+  const WORK = 6 * 60; // minutes of work in the request
+  const DAY = 8 * 60;
+  const DAYS_PER_DESK = 2;
+  const LEAF = 15; // minutes
+  const MOST = (Number(desks.max) * DAYS_PER_DESK * DAY) / LEAF;
+  const heaps = { work: { seed: 3, leaves: [] }, waiting: { seed: 7, leaves: [] } };
   let started = false;
 
-  // Same random numbers every time, so the pile keeps its shape when the page is resized.
+  // Same random numbers every time, so a heap keeps its shape when the page is resized.
   const seeded = (seed) => () => {
     seed = (seed + 0x6D2B79F5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -214,157 +237,140 @@ const whenSeen = (el, run, threshold = 0.35) => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 
-  // The heap grows the way a real one does: every new leaf lands somewhere on its current surface.
+  // A heap grows the way a real one does: every new leaf lands somewhere on its current surface.
+  // Both heaps use the same scale, so their sizes can be compared.
   const stack = (f) => {
     const { w, h } = f;
     const wide = w >= 960;
-    const random = seeded(7);
-    const middle = w * (wide ? 0.74 : 0.5);
-    const base = wide ? Math.min(w * 0.6, 900) : w * 1.1;
-    const peak = wide ? Math.min(h * 0.62, 600) : 235;
-    f.size = wide ? 27 : 19;
-    spots = Array.from({ length: MAX }, (_, i) => {
-      const grown = Math.sqrt((i + 1) / MAX);
-      const across = random() * 2 - 1;
-      return {
-        x: middle + across * grown * base / 2 + (random() - 0.5) * f.size,
-        y: h - peak * grown * (0.5 + 0.5 * Math.cos(Math.PI * across)) - f.size * random() * 0.4,
-        scale: 0.8 + random() * 0.45,
-        rot: random() * 6.28,
-        flat: 0.62 + random() * 0.38,
-      };
-    });
-    pile.forEach((leaf, i) => { leaf.scale = spots[i].scale; });
+    const side = parseFloat(getComputedStyle($('.wrap', section)).paddingLeft);
+    const base = wide ? Math.min(w * 0.46, 680) : Math.min(w * 0.8, 420);
+    const peak = wide ? Math.min(h * 0.56, 440) : 215;
+    f.size = wide ? 34 : 24;
+    heaps.work.at = side + base / 8;
+    heaps.waiting.at = wide ? w - side - base * 0.44 : w * 0.6;
+    heaps.work.room = wide ? 150 : 215;
+    heaps.waiting.room = wide ? h : 215;
+    ground.style.setProperty('--waiting-x', `${heaps.waiting.at}px`);
+    for (const heap of Object.values(heaps)) {
+      const random = seeded(heap.seed);
+      heap.spots = Array.from({ length: MOST }, (_, i) => {
+        const grown = Math.sqrt((i + 1) / MOST);
+        const across = random() * 2 - 1;
+        return {
+          x: heap.at + across * grown * base / 2 + (random() - 0.5) * f.size * 0.8,
+          y: h - peak * grown * (0.5 + 0.5 * Math.cos(Math.PI * across)) - f.size * (0.12 + random() * 0.3),
+          scale: 0.8 + random() * 0.45,
+          rot: random() * 6.28,
+          flat: 0.62 + random() * 0.38,
+        };
+      });
+      heap.leaves.forEach((leaf, i) => { leaf.scale = heap.spots[i].scale; });
+    }
   };
 
-  const field = new LeafField($('.leaves', section), { colors: PALES, edge: GREEN, size: 19, onlayout: stack });
+  const field = new LeafField($('.leaves', section), { colors: PALES, edge: GREEN, onlayout: stack });
   field.listen(section);
 
-  const setPile = (count) => {
-    if (!field.w) return;
-    const change = Math.abs(count - pile.length);
-    const pace = Math.min(0.012, 1.1 / change);
-    for (let k = 0; pile.length < count; k++) {
-      const i = pile.length;
-      const spot = spots[i];
-      const leaf = field.add({ place: () => [spots[i].x, spots[i].y], scale: spot.scale, rot: spot.rot, flat: spot.flat });
-      const ceiling = field.w >= 960 ? 0 : field.h - 290; // on a phone, stay below the text
-      field.fall(leaf, { from: [spot.x + between(-70, 70), Math.max(ceiling, spot.y - between(200, 420))], delay: k * pace });
-      pile.push(leaf);
+  const setHeap = (heap, count) => {
+    const { leaves } = heap;
+    const pace = Math.min(0.014, 1.1 / Math.abs(count - leaves.length));
+    for (let k = 0; leaves.length < count; k++) {
+      const i = leaves.length;
+      const spot = heap.spots[i];
+      const leaf = field.add({ place: () => [heap.spots[i].x, heap.spots[i].y], scale: spot.scale, rot: spot.rot, flat: spot.flat });
+      const ceiling = field.h - heap.room; // start below any text that stands above this heap
+      field.fall(leaf, { from: [spot.x + between(-60, 60), Math.max(ceiling, spot.y - between(200, 420))], delay: k * pace });
+      leaves.push(leaf);
     }
-    for (let k = 0; pile.length > count; k++) {
-      field.blow(pile.pop(), { dir: Math.random() < 0.75 ? 1 : -1, delay: k * pace * 0.6 });
+    for (let k = 0; leaves.length > count; k++) {
+      field.blow(leaves.pop(), { dir: Math.random() < 0.75 ? 1 : -1, delay: k * pace * 0.6 });
     }
   };
 
-  // Numbers roll to their new value instead of jumping.
-  const counter = $('#backlog-count');
-  let frame = 0;
-  const roll = (to) => {
-    cancelAnimationFrame(frame);
-    const from = Number(counter.textContent);
-    const start = performance.now();
-    const tick = (now) => {
-      const p = calm.matches ? 1 : Math.min((now - start) / 350, 1);
-      counter.textContent = Math.round(from + (to - from) * (1 - (1 - p) ** 3));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-  };
+  const length = (minutes) => (minutes % 60 === 0 ? plural(minutes / 60, 'hour') : `${Math.round(minutes)} minutes`);
 
   // Screen readers get the outcome once the dragging stops.
-  const status = $('#backlog-status');
+  const status = $('#waiting-status');
   let saying = 0;
-  const say = (unread) => {
+  const say = () => {
     clearTimeout(saying);
-    saying = setTimeout(() => {
-      status.textContent = unread
-        ? $('#backlog-some').textContent
-        : $('#backlog-none').textContent;
-    }, 700);
+    saying = setTimeout(() => { status.textContent = $('.outcome > :not([hidden])').textContent; }, 700);
   };
 
   const update = () => {
-    for (const dial of [opened, reviewed]) {
-      dial.style.setProperty('--p', (dial.value - dial.min) / (dial.max - dial.min));
-      $(`#${dial.id}-value`).textContent = dial.value;
-    }
-    const unread = Math.max(0, opened.value - reviewed.value) * WEEKS;
-    $('#backlog-some').hidden = unread === 0;
-    $('#backlog-none').hidden = unread > 0;
-    $('#backlog-caption').style.visibility = unread ? '' : 'hidden';
-    if (unread) roll(unread);
-    if (started) setPile(unread);
+    const work = WORK / speed.value;
+    const days = desks.value * DAYS_PER_DESK;
+    const texts = {
+      work: length(work),
+      days: days ? plural(days, 'day') : 'none',
+      desks: days ? plural(Number(desks.value), 'desk') : 'no desks',
+      each: [' at all', ' and waits two days there'][desks.value] ?? ' and waits two days at each',
+    };
+    for (const dial of [speed, desks]) dial.style.setProperty('--p', (dial.value - dial.min) / (dial.max - dial.min));
+    speed.setAttribute('aria-valuetext', texts.work);
+    desks.setAttribute('aria-valuetext', texts.desks);
+    for (const el of $$('[data-show]')) show(el, texts[el.dataset.show]);
+    $('#outcome-wait').hidden = days === 0;
+    $('#outcome-none').hidden = days > 0;
+    if (!started) return;
+    setHeap(heaps.work, Math.max(1, Math.round(work / LEAF)));
+    setHeap(heaps.waiting, (days * DAY) / LEAF);
   };
 
-  for (const dial of [opened, reviewed]) {
+  for (const dial of [speed, desks]) {
     let last = Number(dial.value);
     let rest = 0;
     dial.addEventListener('input', () => {
-      const lean = Math.max(-55, Math.min(55, (dial.value - last) * 7));
+      const span = dial.max - dial.min;
+      const lean = Math.max(-55, Math.min(55, ((dial.value - last) / span) * 240));
       last = Number(dial.value);
       dial.style.setProperty('--tilt', `${lean}deg`);
       clearTimeout(rest);
       rest = setTimeout(() => dial.style.setProperty('--tilt', '0deg'), 110);
       update();
-      say(opened.value - reviewed.value > 0);
+      say();
     });
   }
   update();
-  whenSeen($('.backlog-result'), () => { started = true; field.resize(); update(); }, 0.1);
+  whenSeen($('.outcome'), () => { started = true; field.resize(); update(); }, 0.1);
 }
 
-/* ── Codebase audit: resolve the three review comments and the lines they mark fall away ── */
+/* ── Cut the steps: resolve the three comments and the steps they mark fall away ── */
 {
-  const pr = $('#pr');
-  const body = $('.pr-body', pr);
-  const lines = $$('.line', pr);
-  const notes = $$('.note', pr);
-  const result = $('.pr-result', pr);
-  const counter = $('#pr-lines');
-  const status = $('#pr-status');
-  const field = new LeafField($('.leaves', pr), { colors: PALES, edge: GREEN, size: 26 });
-  field.listen(pr);
+  const demo = $('#process');
+  const body = $('.process-body', demo);
+  const steps = $$('.step', demo);
+  const notes = $$('.note', demo);
+  const result = $('.process-result', demo);
+  const total = $('#process-total');
+  const status = $('#process-status');
+  const field = new LeafField($('.leaves', demo), { colors: PALES, edge: GREEN, size: 28 });
+  field.listen(demo);
 
-  const KEYWORDS = /\b(export|async|function|try|catch|const|return|await|if|throw|new|null)\b/;
-  const write = (line, text) => {
-    line.replaceChildren(...text.split(KEYWORDS).map((part) => {
-      if (!KEYWORDS.test(part) || text.startsWith('//')) return document.createTextNode(part);
-      const word = document.createElement('span');
-      word.className = 'k';
-      word.textContent = part;
-      return word;
-    }));
-  };
-  const first = new Map(lines.map((line) => [line, line.textContent]));
-  for (const [line, text] of first) write(line, text);
-
-  const heading = $('.pr-bar span', pr);
-  const before = heading.textContent;
-  const count = () => { counter.textContent = lines.filter((l) => !l.hidden && !('leaving' in l.dataset)).length; };
-
-  // Animate an element's height to or from nothing.
-  const fold = (el, open, options = {}) => {
-    if (calm.matches) return Promise.resolve();
-    const style = getComputedStyle(el);
-    const full = { height: `${el.offsetHeight}px`, minHeight: 0, marginBlock: style.marginBlock, paddingBlock: style.paddingBlock };
-    const none = { height: 0, minHeight: 0, marginBlock: 0, paddingBlock: 0 };
-    return el.animate(open ? [none, full] : [full, none], { duration: 480, easing: 'cubic-bezier(0.65, 0, 0.2, 1)', fill: open ? 'none' : 'forwards', ...options }).finished;
+  const wording = new Map(steps.map((step) => [step, $('.what', step).textContent]));
+  const left = () => steps.filter((step) => !step.hidden && !step.classList.contains('leaving'));
+  const tally = () => {
+    const days = left().reduce((sum, step) => sum + Number(step.dataset.days ?? 0), 0);
+    show(total, `${plural(left().length, 'step')}, ${plural(days, 'day')}`);
   };
 
-  const shed = (line, i) => {
+  // A few leaves come loose along the words of a step.
+  const shed = (step, i) => {
     const origin = field.canvas.getBoundingClientRect();
-    const box = line.getBoundingClientRect();
-    const indent = parseFloat(getComputedStyle(line).paddingLeft);
-    const text = line.textContent.trim();
-    const width = Math.min(box.width - indent, text.length * parseFloat(getComputedStyle(line).fontSize) * 0.6);
-    for (let n = 0; n < Math.ceil(text.length / 16); n++) {
-      const x = box.left - origin.left + indent + Math.random() * width;
-      const u = Math.min(0.97, Math.max(0.03, x / field.w + between(-0.1, 0.4)));
+    const box = $('.what', step).getBoundingClientRect();
+    const text = $('.what', step).textContent;
+    for (let n = 0; n < Math.ceil(text.length / 7); n++) {
+      const x = box.left - origin.left + Math.random() * Math.min(box.width, text.length * 10);
+      const u = Math.min(0.97, Math.max(0.03, x / field.w + between(-0.1, 0.45)));
       const lift = between(4, 10 + field.leaves.length * 0.8);
       const leaf = field.add({ place: (w, h) => [u * w, h - lift], flat: between(0.6, 0.95) });
-      field.fall(leaf, { from: [x, box.top - origin.top + box.height / 2], delay: 0.05 + i * 0.035 });
+      field.fall(leaf, { from: [x, box.top - origin.top + box.height / 2], delay: 0.05 + i * 0.09 + n * 0.02 });
     }
+  };
+
+  const fold = (el) => {
+    if (calm.matches) return Promise.resolve();
+    return el.animate([{ height: `${el.offsetHeight}px` }, { height: 0 }], { duration: 520, easing: 'cubic-bezier(0.65, 0, 0.2, 1)', fill: 'forwards' }).finished;
   };
 
   const resolve = async (note) => {
@@ -374,74 +380,60 @@ const whenSeen = (el, run, threshold = 0.35) => {
     button.disabled = true;
     body.style.minHeight = `${body.offsetHeight}px`; // the space that opens up stays open
 
-    const cut = lines.filter((l) => l.dataset.cut === name && !l.hidden);
-    cut.forEach((line, i) => {
-      line.dataset.leaving = '';
-      if (line.textContent) shed(line, i);
-      if (!calm.matches) {
-        line.animate([
-          { transform: 'none', opacity: 1 },
-          { transform: `translate(${between(4, 18)}px, ${between(14, 30)}px) rotate(${between(-3, 5)}deg)`, opacity: 0 },
-        ], { duration: 380, delay: i * 35, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)', fill: 'forwards' });
-      }
+    const cut = steps.filter((step) => step.dataset.cut === name);
+    cut.forEach((step, i) => {
+      shed(step, i);
+      step.classList.add('leaving');
+      if (calm.matches) return;
+      $('.row', step).animate([
+        { transform: 'none', opacity: 1 },
+        { transform: `translate(${between(6, 24)}px, ${between(20, 38)}px) rotate(${between(-2, 4)}deg)`, opacity: 0 },
+      ], { duration: 440, delay: i * 90, easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)', fill: 'forwards' });
     });
-
-    for (const line of lines.filter((l) => l.dataset[name] && l.dataset.cut !== name)) {
-      write(line, line.dataset[name]);
-      line.classList.remove('fresh');
-      void line.offsetWidth;
-      line.classList.add('fresh');
+    for (const step of steps.filter((s) => s.dataset[name])) {
+      const what = $('.what', step);
+      what.textContent = step.dataset[name];
+      what.classList.add('fresh');
     }
-    pr.classList.toggle('errors-done', pr.classList.contains('errors-done') || name === 'errors');
-    for (const line of lines.filter((l) => l.dataset.add === name)) {
-      line.hidden = false;
-      line.classList.add('fresh');
-      fold(line, true, { duration: 360 });
-    }
-    count();
-
-    const left = notes.filter((n) => !$('button', n).disabled);
-    status.textContent = left.length
-      ? `${cut.length} lines removed, ${counter.textContent} left.`
-      : `${cut.length} lines removed. ${$('p', result).textContent}`;
+    tally();
+    status.textContent = `${plural(cut.length, 'step')} removed, ${left().length} left.`;
 
     if (!calm.matches) {
-      note.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
-      await wait(140 + cut.length * 18);
+      note.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
+      await wait(240 + cut.length * 60);
     }
-    await Promise.all([...cut, note].map((el) => fold(el, false)));
-    for (const el of [...cut, note]) {
-      el.hidden = true;
-      delete el.dataset.leaving;
-      for (const animation of el.getAnimations()) animation.cancel();
+    await Promise.all(cut.map(fold));
+    for (const step of cut) {
+      step.hidden = true;
+      for (const animation of step.getAnimations({ subtree: true })) animation.cancel();
     }
+
     const next = notes.find((n) => !$('button', n).disabled);
     if (next) {
       if (document.activeElement === document.body || document.activeElement === button) $('button', next).focus({ preventScroll: true });
       return;
     }
-    if (notes.some((n) => !n.hidden)) return; // another comment is still folding away and will finish this
+    if (notes.some((n) => !n.closest('.step').hidden)) return; // another comment is still folding away and will finish this
     result.hidden = false;
-    heading.textContent = 'What we’d merge';
+    status.textContent = $('p', result).textContent;
     if (!calm.matches) result.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
     $('button', result).focus({ preventScroll: true });
   };
 
   const reset = () => {
     for (const leaf of field.leaves) field.blow(leaf, { dir: 1, delay: Math.random() * 0.2 });
-    pr.classList.remove('errors-done');
-    for (const [line, text] of first) {
-      write(line, text);
-      line.hidden = Boolean(line.dataset.add);
-      line.classList.remove('fresh');
+    for (const [step, text] of wording) {
+      step.hidden = false;
+      step.classList.remove('leaving');
+      $('.what', step).textContent = text;
+      $('.what', step).classList.remove('fresh');
     }
-    for (const note of notes) { note.hidden = false; $('button', note).disabled = false; }
+    for (const note of notes) $('button', note).disabled = false;
     result.hidden = true;
-    heading.textContent = before;
     body.style.minHeight = '';
     status.textContent = '';
-    count();
-    if (!calm.matches) for (const el of $$('.code, .note', pr)) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+    tally();
+    if (!calm.matches) $('.steps', demo).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
     $('button', notes[0]).focus({ preventScroll: true });
   };
 
@@ -449,76 +441,75 @@ const whenSeen = (el, run, threshold = 0.35) => {
   $('button', result).addEventListener('click', reset);
 }
 
-/* ── Review setup: 24 changes fall through the checks, and what no check stops lands on the team ── */
+/* ── Settle who decides: 24 requests fall until someone is allowed to decide them ── */
 {
-  const box = $('#gates');
-  const area = $('.gates-field', box);
-  const gates = $$('.gate', area);
-  const result = $('#gates-result');
-  const STOPS = [7, 5, 4]; // how many changes each check would stop
+  const area = $('.levels-field');
+  const levels = $$('.level', area);
+  const result = $('#levels-result');
+  const DECIDED = [10, 7, 4]; // how many requests each level can settle
   const TOTAL = 24;
-  const TEAM = gates.length;
-  const field = new LeafField($('.leaves', area), { colors: GREENS, edge: PAPER, onlayout: (f) => { f.size = f.w < 520 ? 25 : 30; } });
+  const TOP = levels.length;
+  const field = new LeafField($('.leaves', area), { colors: GREENS, edge: PAPER, onlayout: (f) => { f.size = f.w < 520 ? 25 : 32; } });
   field.listen(area);
 
-  const isOn = (gate) => $('button', gate).getAttribute('aria-checked') === 'true';
+  const isOn = (level) => $('button', level).getAttribute('aria-checked') === 'true';
 
-  // Each change knows which check would stop it, and has its own spot on that line and on the team's line.
-  const changes = [];
-  STOPS.forEach((stops, check) => {
-    for (let i = 0; i < stops; i++) changes.push({ check, u: (i + 0.5) / stops });
+  // Each request knows which level can settle it, and has its own spot there and with the management team.
+  const requests = [];
+  DECIDED.forEach((count, level) => {
+    for (let i = 0; i < count; i++) requests.push({ level, u: (i + 0.5) / count });
   });
-  while (changes.length < TOTAL) changes.push({ check: TEAM });
-  changes.forEach((change, i) => { change.team = ((i * 7) % TOTAL + 0.5) / TOTAL; });
+  while (requests.length < TOTAL) requests.push({ level: TOP });
+  requests.forEach((request, i) => { request.top = ((i * 7) % TOTAL + 0.5) / TOTAL; });
 
-  const spot = (change, level) => {
-    const onTeam = level === TEAM;
+  const spot = (request, level) => {
+    const atTop = level === TOP;
     const nudge = between(-0.02, 0.02);
-    const lift = between(7, onTeam ? 19 : 13);
+    const lift = between(7, atTop ? 21 : 16);
     return (w) => {
       // Stay clear of the labels on the left.
-      const from = onTeam ? Math.max(100, w * 0.3) : Math.max(196, w * 0.35);
-      const u = onTeam ? change.team : change.u;
-      const floor = onTeam ? area.clientHeight : gates[level].offsetTop + gates[level].offsetHeight;
+      const from = atTop ? Math.max(160, w * 0.3) : Math.max(213, w * 0.38);
+      const u = atTop ? request.top : request.u;
+      const floor = atTop ? area.clientHeight : levels[level].offsetTop + levels[level].offsetHeight;
       return [from + (u + nudge) * (w - from - 16), floor - lift];
     };
   };
 
-  const send = (change, delay) => {
-    const level = change.check < TEAM && isOn(gates[change.check]) ? change.check : TEAM;
-    change.leaf = field.add({ place: spot(change, level), flat: between(0.6, 0.95) });
-    field.fall(change.leaf, { from: [change.leaf.x + between(-40, 40), -20], delay });
+  const send = (request, delay) => {
+    const level = request.level < TOP && isOn(levels[request.level]) ? request.level : TOP;
+    request.leaf = field.add({ place: spot(request, level), flat: between(0.6, 0.95) });
+    field.fall(request.leaf, { from: [request.leaf.x + between(-40, 40), -20], delay });
   };
 
   const report = () => {
-    const people = TOTAL - changes.filter((c) => c.check < TEAM && isOn(gates[c.check])).length;
-    result.textContent = people === TOTAL
-      ? `All ${TOTAL} need a person.`
-      : `${people} of ${TOTAL} need a person. The rest go back to the agent.`;
+    const waiting = TOTAL - requests.filter((r) => r.level < TOP && isOn(levels[r.level])).length;
+    result.textContent = waiting === TOTAL
+      ? `All ${TOTAL} wait for the management team.`
+      : `${waiting} of ${TOTAL} wait for the management team. The rest are already done.`;
   };
 
   let started = false;
   whenSeen(area, () => {
     started = true;
     field.resize();
-    changes.map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).forEach(([, c], i) => send(c, i * 0.06));
+    requests.map((r) => [Math.random(), r]).sort((a, b) => a[0] - b[0]).forEach(([, r], i) => send(r, i * 0.06));
   }, 0.4);
 
-  gates.forEach((gate, check) => {
-    const button = $('button', gate);
+  levels.forEach((level, index) => {
+    const button = $('button', level);
     button.addEventListener('click', () => {
-      const on = !isOn(gate);
+      const on = !isOn(level);
       button.setAttribute('aria-checked', on);
       report();
       if (!started) return;
-      changes.filter((c) => c.check === check).forEach((change, i) => {
-        const { leaf } = change;
+      requests.filter((r) => r.level === index).forEach((request, i) => {
+        const { leaf } = request;
         if (on) {
           field.blow(leaf, { dir: 1, delay: i * 0.03 });
-          send(change, 0.25 + i * 0.06);
+          send(request, 0.25 + i * 0.06);
         } else {
           const from = [leaf.px ?? leaf.x, leaf.py ?? leaf.y];
-          leaf.place = spot(change, TEAM);
+          leaf.place = spot(request, TOP);
           [leaf.x, leaf.y] = leaf.place(field.w, field.h);
           field.fall(leaf, { from, delay: 0.12 + i * 0.04, fade: false });
         }
@@ -527,8 +518,8 @@ const whenSeen = (el, run, threshold = 0.35) => {
   });
 }
 
-/* ── Team redesign: each old answer is struck out and the new one written in ── */
-for (const row of $$('.shift > div')) whenSeen(row, () => row.classList.add('seen'), 0.9);
+/* ── Old habits are struck out and new ones written in; our half of each pair inks in ── */
+for (const row of $$('.shift > div, .pairs li')) whenSeen(row, () => row.classList.add('seen'), 0.9);
 
 /* ── Contact: one leaf is left ── */
 {
