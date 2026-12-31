@@ -2,268 +2,263 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laicalasse — Sharp systems, stronger teams, zero waste</title>
-<meta name="description" content="Laicalasse is a minimalist engineering studio. We build precise software systems and grow exceptional engineering teams.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laicalasse: code audits and review for teams that use AI</title>
+<meta name="description" content="AI writes more code than your team can review. We remove the code you don’t need, set up review that keeps pace, and shape your engineering team around it.">
+<link rel="canonical" href="https://laicalasse.com/">
 
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laicalasse.com/">
-<meta property="og:title" content="Laicalasse — Sharp systems, stronger teams, zero waste">
-<meta property="og:description" content="A minimalist engineering studio. We build precise software systems and grow exceptional engineering teams.">
+<meta property="og:title" content="AI writes more code than your team can review. We fix that.">
+<meta property="og:description" content="Laicalasse is an engineering studio. We remove the code you don’t need, set up review that keeps pace, and shape your engineering team around it.">
 <meta property="og:image" content="https://laicalasse.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
+<meta property="og:image:alt" content="AI writes more code than your team can review. We fix that. Beside the words lies a large heap of leaves.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://laicalasse.com/">
-<meta name="twitter:title" content="Laicalasse — Sharp systems, stronger teams, zero waste">
-<meta name="twitter:description" content="A minimalist engineering studio. We build precise software systems and grow exceptional engineering teams.">
-<meta name="twitter:image" content="https://laicalasse.com/og-image.jpg">
 <meta name="twitter:site" content="@laicalassehq">
 
-<!-- Additional Meta Tags -->
-<meta name="theme-color" content="#0B3D2E">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F5F5F0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="leaves.js" defer></script>
+<script src="script.js" defer></script>
 </head>
 <body>
 
-<!-- ═══════ LEAF SVG SYMBOL ═══════ -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<svg class="defs" aria-hidden="true" focusable="false">
   <symbol id="leaf" viewBox="340 290 420 400">
     <path d="M 728.5 316 L 739.5 316 L 740 318.5 L 738 322.5 L 738 326.5 L 728 365.5 L 710 425.5 L 687 485.5 Q 673.7 515.7 656 541.5 Q 641.6 561.6 623.5 578 Q 593.9 605.4 552.5 621 L 527.5 629 L 501.5 635 L 496.5 635 L 471.5 640 L 465.5 640 L 464.5 641 L 458.5 641 L 451.5 643 L 445.5 643 L 417.5 649 L 397.5 656 L 376.5 667 L 377 665.5 Q 400.3 622.3 431 586.5 Q 469.2 541.7 511.5 501 Q 564 449.5 625 406.5 L 623.5 406 Q 557.6 436.1 501.5 476 Q 438.4 520.9 387 577.5 L 368.5 600 L 367 597.5 L 367 587.5 L 366 586.5 L 366 551.5 L 367 550.5 L 367 540.5 L 368 539.5 L 368 532.5 L 369 531.5 L 371 514.5 L 379 487.5 L 385 473.5 Q 401.2 440.2 427.5 417 Q 448.6 397.6 474.5 383 Q 502.8 367.3 535.5 356 L 577.5 343 L 618.5 333 L 666.5 324 L 673.5 324 L 680.5 322 L 694.5 321 L 710.5 318 L 718.5 318 L 719.5 317 L 727.5 317 L 728.5 316 Z"/>
   </symbol>
 </svg>
 
-<!-- ═══════ NAVIGATION ═══════ -->
-<nav id="nav">
-  <a href="#" class="nav-brand">
-    <svg><use href="#leaf" fill="#0B3D2E"/></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <svg aria-hidden="true"><use href="#leaf"/></svg>
     Laicalasse
   </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#principles">Principles</a></li>
-    <li><a href="#voice">Voice</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Get in touch</a>
-  <button class="mobile-toggle" onclick="document.querySelector('.mobile-menu').classList.add('open')" aria-label="Menu">
-    <span></span><span></span><span></span>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span></span><span></span>
   </button>
-</nav>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a class="nav-link" href="#services">What we do</a>
+    <a class="nav-link" href="#principles">How we work</a>
+    <a class="button" href="#contact">Get in touch</a>
+  </nav>
+</header>
 
-<!-- Mobile menu -->
-<div class="mobile-menu">
-  <button class="mobile-close" onclick="this.parentElement.classList.remove('open')" aria-label="Close">&times;</button>
-  <a href="#services" onclick="this.closest('.mobile-menu').classList.remove('open')">Services</a>
-  <a href="#principles" onclick="this.closest('.mobile-menu').classList.remove('open')">Principles</a>
-  <a href="#voice" onclick="this.closest('.mobile-menu').classList.remove('open')">Voice</a>
-  <a href="#contact" onclick="this.closest('.mobile-menu').classList.remove('open')">Contact</a>
-</div>
+<main id="main">
 
-<!-- ═══════ HERO ═══════ -->
-<section class="hero">
-  <div class="hero-leaf">
-    <svg><use href="#leaf" fill="#0B3D2E"/></svg>
-  </div>
-  <h1>Laicalasse</h1>
-  <p class="hero-tagline">We build precise software systems and grow exceptional engineering teams. Nothing more, nothing less.</p>
-  <div class="hero-cta-group">
-    <a href="#contact" class="btn-primary">Start a conversation</a>
-    <a href="#services" class="btn-secondary">What we do</a>
-  </div>
-  <div class="hero-scroll-indicator">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
+<!-- Hero. The headline starts as data-draft and is cut back to what is in the markup. -->
+<section class="hero" id="top">
+  <canvas class="leaves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>
+      <span class="claim" data-draft="AI now writes significantly more code than your busy engineering team can ever realistically review.">AI writes more code than your team can review.</span>
+      <span class="answer">We fix that.</span>
+    </h1>
+    <div class="hero-foot">
+      <p class="lede">Laicalasse is an engineering studio. We remove the code you don’t need, set up review that keeps pace with coding agents, and shape your team around it.</p>
+      <p class="actions">
+        <a class="button" href="#contact">Get in touch</a>
+        <a class="text-link" href="#services">See what we do</a>
+      </p>
+    </div>
   </div>
 </section>
 
-<!-- ═══════ PHILOSOPHY ═══════ -->
-<section class="philosophy section-padding">
-  <div class="section-inner">
-    <div class="section-label reveal">Philosophy</div>
-    <h2 class="section-headline reveal reveal-delay-1">
-      Most systems are unnecessarily complex. Most teams are poorly structured. We exist to prove that <em>cutting 80%</em> of what everyone else builds isn't compromise — it's <em>precision</em>. The same mind that removes unnecessary services from a system removes unnecessary process from a team.
-    </h2>
-    <div class="philosophy-foot reveal reveal-delay-2">
+<!-- Review backlog -->
+<section class="backlog" id="backlog" aria-labelledby="backlog-title">
+  <canvas class="leaves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="backlog-text">
+      <h2 id="backlog-title">How much goes in unread?</h2>
+      <p class="evidence">In a 2026 survey of 377 engineers and engineering leaders, 45% called review their biggest bottleneck. Only 14% had clear, consistent standards for reviewing AI-written code. <a class="text-link" href="https://leaddev.com/the-ai-code-review-report-2026/" target="_blank" rel="noopener">LeadDev survey, sponsored by CodeRabbit</a></p>
+      <div class="dial">
+        <label for="opened">Your team opens <span class="value" id="opened-value">60</span> pull requests a week.</label>
+        <input type="range" id="opened" min="10" max="100" step="5" value="60" style="--p: 0.556">
+      </div>
+      <div class="dial">
+        <label for="reviewed">It can properly review <span class="value" id="reviewed-value">35</span> a week.</label>
+        <input type="range" id="reviewed" min="0" max="100" step="5" value="35" style="--p: 0.35">
+      </div>
+      <p class="backlog-result"><span id="backlog-some">After three months, <span class="value" id="backlog-count">325</span> changes are in your code that nobody has properly read.</span><span id="backlog-none" hidden>Your team can read everything it merges. You may not need us yet.</span></p>
+      <p class="caption" id="backlog-caption">Each leaf is one of those changes.</p>
+      <p class="sr-only" id="backlog-status" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 id="services-title">What we do</h2>
+
+    <article class="service">
+      <div class="service-text">
+        <h3>Codebase audit</h3>
+        <p>We read your code and find what shouldn’t be there: the same function written twice, errors that get hidden, code that nothing calls. Then we take it out.</p>
+        <p>The price is fixed and agreed before we start.</p>
+      </div>
+      <div class="exhibit pr" id="pr">
+        <div class="pr-bar">
+          <span>An agent wrote this</span>
+          <span class="pr-count"><span id="pr-lines">24</span> lines</span>
+        </div>
+        <div class="pr-body">
+          <canvas class="leaves" aria-hidden="true"></canvas>
+          <pre class="code"><code>
+            <span class="line" data-duplicate="export async function get(path) {">export async function getUser(id) {</span>
+            <span class="line i1" data-cut="errors">try {</span>
+            <span class="line i2" data-cut="duplicate">const url = `/api/users/${id}`;</span>
+            <span class="line i2" data-duplicate="const res = await fetch(`/api/${path}`);">const res = await fetch(url);</span>
+            <span class="line i2" data-add="errors" hidden>if (!res.ok) throw new ApiError(res);</span>
+            <span class="line i2" data-errors="return res.json();">return await res.json();</span>
+            <span class="line i1" data-cut="errors">} catch (error) {</span>
+            <span class="line i2" data-cut="errors">console.error(error);</span>
+            <span class="line i2" data-cut="errors">return null;</span>
+            <span class="line i1" data-cut="errors">}</span>
+            <span class="line">}</span>
+          </code></pre>
+          <div class="note" data-finding="errors">
+            <svg aria-hidden="true"><use href="#leaf"/></svg>
+            <p id="note-errors">This hides the failure. The caller gets null and no reason.</p>
+            <button type="button" aria-describedby="note-errors">Remove</button>
+          </div>
+          <pre class="code"><code>
+            <span class="line blank" data-cut="duplicate"></span>
+            <span class="line" data-cut="duplicate">export async function getOrder(id) {</span>
+            <span class="line i1" data-cut="duplicate">try {</span>
+            <span class="line i2" data-cut="duplicate">const url = `/api/orders/${id}`;</span>
+            <span class="line i2" data-cut="duplicate">const res = await fetch(url);</span>
+            <span class="line i2" data-cut="duplicate">return await res.json();</span>
+            <span class="line i1" data-cut="duplicate">} catch (error) {</span>
+            <span class="line i2" data-cut="duplicate">console.error(error);</span>
+            <span class="line i2" data-cut="duplicate">return null;</span>
+            <span class="line i1" data-cut="duplicate">}</span>
+            <span class="line" data-cut="duplicate">}</span>
+          </code></pre>
+          <div class="note" data-finding="duplicate">
+            <svg aria-hidden="true"><use href="#leaf"/></svg>
+            <p id="note-duplicate">Same function as getUser, with a different address.</p>
+            <button type="button" aria-describedby="note-duplicate">Remove</button>
+          </div>
+          <pre class="code"><code>
+            <span class="line blank" data-cut="unused"></span>
+            <span class="line" data-cut="unused">// Kept for backwards compatibility</span>
+            <span class="line" data-cut="unused" data-duplicate="export const fetchUser = get;">export const fetchUser = getUser;</span>
+          </code></pre>
+          <div class="note" data-finding="unused">
+            <svg aria-hidden="true"><use href="#leaf"/></svg>
+            <p id="note-unused">Nothing calls this.</p>
+            <button type="button" aria-describedby="note-unused">Remove</button>
+          </div>
+          <div class="pr-result" hidden>
+            <p>24 lines became 5, and a failed request now says so.</p>
+            <button type="button" class="text-link">Put it back</button>
+          </div>
+        </div>
+        <p class="sr-only" id="pr-status" role="status"></p>
+      </div>
+    </article>
+
+    <article class="service">
+      <div class="service-text">
+        <h3>Review setup</h3>
+        <p>We write down what your team accepts, turn most of it into automatic checks, and leave people the decisions that need judgement.</p>
+        <p class="hint">Switch a check off to see what lands on your team.</p>
+      </div>
+      <div class="exhibit gates" id="gates">
+        <p class="gates-from">24 changes from an agent</p>
+        <div class="gates-field" role="group" aria-label="Automatic checks">
+          <canvas class="leaves" aria-hidden="true"></canvas>
+          <div class="gate"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span>Tests</button></div>
+          <div class="gate"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span>Duplicate check</button></div>
+          <div class="gate"><button type="button" role="switch" aria-checked="true"><span class="switch" aria-hidden="true"></span>Your standards</button></div>
+          <p class="gates-team">Your team</p>
+        </div>
+        <p class="gates-result" id="gates-result" aria-live="polite">8 of 24 need a person. The rest go back to the agent.</p>
+      </div>
+    </article>
+
+    <article class="service">
+      <div class="service-text">
+        <h3>Team redesign</h3>
+        <p>When agents write most of the code, you need different things from engineers. We rework roles, hiring and interviews with you, starting with the people you already have.</p>
+      </div>
+      <dl class="exhibit shift">
+        <div>
+          <dt>Interview question</dt>
+          <dd><del>Reverse a linked list.</del> <ins>An agent wrote this change. What would you send back?</ins></dd>
+        </div>
+        <div>
+          <dt>Approving a change</dt>
+          <dd><del>Looks good to me.</del> <ins>I ran it, and I can explain it.</ins></dd>
+        </div>
+        <div>
+          <dt>What senior means</dt>
+          <dd><del>Writes the most code.</del> <ins>Knows what to leave out.</ins></dd>
+        </div>
+        <div>
+          <dt>When it breaks</dt>
+          <dd><del>The agent wrote that part.</del> <ins>That one’s mine.</ins></dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- Principles -->
+<section class="principles" id="principles" aria-labelledby="principles-title">
+  <div class="wrap">
+    <h2 id="principles-title">How we work</h2>
+    <div class="principle">
+      <h3>Subtract first</h3>
+      <p>Every feature, process and meeting has to answer one question: would removing it make things worse? If the answer is unclear, it goes.</p>
+    </div>
+    <div class="principle">
+      <h3>Prove it</h3>
+      <p>Code that looks right is cheap now. We go by tests and measurements, for software and for hiring.</p>
+    </div>
+    <div class="principle">
+      <h3>Hand it over</h3>
+      <p>The standards, the checks and the habits stay with your team. If you still need us every week, we haven’t finished.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <canvas class="leaves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 id="contact-title">Tell us what’s broken. <span>We’ll tell you what to remove.</span></h2>
+    <p class="mail"><a href="mailto:hello@laicalasse.com">hello@laicalasse.com</a></p>
+    <button class="copy" type="button">Copy address</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">
+      <svg aria-hidden="true"><use href="#leaf"/></svg>
       Sharp systems, stronger teams, zero waste
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ SERVICES ═══════ -->
-<section id="services" class="section-padding">
-  <div class="section-inner">
-    <div class="section-label reveal">What we do</div>
-    <h2 class="section-headline reveal reveal-delay-1">Two pillars,<br>one discipline.</h2>
-
-    <div class="services-grid">
-      <div class="service-pillar reveal reveal-delay-2">
-        <div class="pillar-label">Pillar I — Systems</div>
-        <div class="pillar-title">Build only what matters</div>
-        <p class="pillar-desc">High-precision software engineered with mathematical clarity. We design systems that do less — and do it flawlessly. Architecture as subtraction.</p>
-        <ul class="pillar-list">
-          <li>System architecture & design</li>
-          <li>Technical debt strategy</li>
-          <li>Developer experience optimization</li>
-          <li>Infrastructure simplification</li>
-        </ul>
-      </div>
-
-      <div class="service-pillar reveal reveal-delay-3">
-        <div class="pillar-label">Pillar II — Teams</div>
-        <div class="pillar-title">Grow engineers, not headcount</div>
-        <p class="pillar-desc">Engineering leadership that treats team-building with the same rigor as system design. We raise the bar of the people you already have.</p>
-        <ul class="pillar-list">
-          <li>Engineering team building & scaling</li>
-          <li>Technical competence growth frameworks</li>
-          <li>Hiring process design & interview calibration</li>
-          <li>Code review culture & engineering standards</li>
-          <li>Performance frameworks & career ladders</li>
-          <li>Architecture mentorship & RFC processes</li>
-          <li>Onboarding system design</li>
-          <li>Team topology & org structure</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ PROOF / METRICS ═══════ -->
-<section class="proof section-padding">
-  <div class="section-inner">
-    <p class="proof-statement reveal">"The best feature we shipped last quarter was a deletion. The best hire we made was the three engineers we didn't need to recruit."</p>
-    <div class="proof-grid">
-      <div class="proof-stat reveal reveal-delay-1">
-        <div class="stat-number" data-count="80">0%</div>
-        <div class="stat-label">Less code,<br>same output</div>
-      </div>
-      <div class="proof-stat reveal reveal-delay-2">
-        <div class="stat-number" data-count="3" data-suffix="x">0x</div>
-        <div class="stat-label">Faster<br>deployments</div>
-      </div>
-      <div class="proof-stat reveal reveal-delay-3">
-        <div class="stat-number" data-count="60">0%</div>
-        <div class="stat-label">Shorter<br>time-to-hire</div>
-      </div>
-      <div class="proof-stat reveal reveal-delay-4">
-        <div class="stat-number" data-count="0" data-special="fewer">—</div>
-        <div class="stat-label">Unnecessary<br>meetings</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ PRINCIPLES ═══════ -->
-<section id="principles" class="section-padding">
-  <div class="section-inner">
-    <div class="section-label reveal">Principles</div>
-    <h2 class="section-headline reveal reveal-delay-1">How we think<br>about everything.</h2>
-
-    <div class="principles-grid">
-      <div class="principle-card reveal reveal-delay-2">
-        <div class="principle-num">01</div>
-        <div class="principle-title">Subtract first</div>
-        <p class="principle-desc">Every feature, process, and meeting must survive the question: does removing this make the system or the team worse? If the answer is unclear, it goes.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-3">
-        <div class="principle-num">02</div>
-        <div class="principle-title">Prove with structure</div>
-        <p class="principle-desc">Architecture decisions backed by load tests. Hiring calibrated by data. Performance frameworks built on observable outputs, not gut feeling.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-4">
-        <div class="principle-num">03</div>
-        <div class="principle-title">Quiet authority</div>
-        <p class="principle-desc">Leadership is shown through the quality of the team's output, not the volume of the leader's voice. The work speaks.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-2">
-        <div class="principle-num">04</div>
-        <div class="principle-title">Growth under constraint</div>
-        <p class="principle-desc">Clear standards, honest feedback loops, and the patience to let mastery compound. Constraints are where both elegant code and excellent engineers are forged.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-3">
-        <div class="principle-num">05</div>
-        <div class="principle-title">Contrarian by default</div>
-        <p class="principle-desc">Scaling means hiring? Not necessarily. Agile means standups? Prove it. We'd rather run a small sharp team than a department following a framework they don't understand.</p>
-      </div>
-      <div class="principle-card reveal reveal-delay-4">
-        <div class="principle-num">06</div>
-        <div class="principle-title">Simplicity is the product</div>
-        <p class="principle-desc">Fewer dependencies, fewer states, fewer handoffs, clearer ownership. That's the deliverable — whether we're refactoring a codebase or an organization.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ VOICE ═══════ -->
-<section id="voice" class="section-padding" style="background:#FAFAF6">
-  <div class="section-inner">
-    <div class="section-label reveal">Voice</div>
-    <h2 class="section-headline reveal reveal-delay-1">We say it different<br>because we mean it different.</h2>
-
-    <div class="voice-examples">
-      <div class="reveal reveal-delay-2">
-        <div class="voice-col-title do">Laicalasse sounds like</div>
-        <div class="voice-item good">"We removed the dashboard. Turns out nobody used it — they just needed the one number."</div>
-        <div class="voice-item good">"Three services replaced with one function. Deployment time dropped from 12 minutes to 40 seconds."</div>
-        <div class="voice-item good">"Your team doesn't need a new hire. It needs the three engineers you already have to stop working around a broken review process."</div>
-        <div class="voice-item good">"We don't install frameworks. We build the habits that make frameworks unnecessary."</div>
-      </div>
-      <div class="reveal reveal-delay-3">
-        <div class="voice-col-title dont">Laicalasse never sounds like</div>
-        <div class="voice-item bad">"We're super excited to announce our revolutionary new AI-powered solution!"</div>
-        <div class="voice-item bad">"Our robust, scalable, enterprise-grade platform leverages cutting-edge technology."</div>
-        <div class="voice-item bad">"We empower teams to unlock their full potential through our holistic transformation methodology."</div>
-        <div class="voice-item bad">"Join our amazing team on this incredible journey to transform the future of work!"</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ CONTACT CTA ═══════ -->
-<section id="contact" class="section-padding cta-section">
-  <div class="section-inner" style="display:flex;flex-direction:column;align-items:center">
-    <div class="section-label reveal">Let's talk</div>
-    <h2 class="section-headline reveal reveal-delay-1" style="text-align:center">Sharp systems don't build themselves.<br>Neither do great teams.</h2>
-    <p class="cta-sub reveal reveal-delay-2">Tell us what's broken. We'll tell you what to remove.</p>
-    <a href="mailto:hello@laicalasse.com" class="cta-email reveal reveal-delay-3">hello@laicalasse.com</a>
-    <div class="hero-cta-group reveal reveal-delay-4" style="margin-top:2rem">
-      <a href="mailto:hello@laicalasse.com" class="btn-primary">Start a conversation</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ REGISTRATION ═══════ -->
-<div style="padding: 2rem clamp(1.5rem, 4vw, 4rem); text-align: center; border-top: 1px solid #E0E0DB; background: #FAFAF6;">
-  <div style="max-width: 1140px; margin: 0 auto; font-family: 'DM Sans', -apple-system, sans-serif; font-size: 0.9rem; color: #6B6B66;">
-    Officially registered with the <a href="https://www.kvk.nl/bestellen/#/91663245000057327599" target="_blank" rel="noopener" style="color: #0B3D2E; text-decoration: underline; transition: color 0.3s ease;">Dutch Chamber of Commerce</a>
-  </div>
-</div>
-
-<!-- ═══════ FOOTER ═══════ -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <svg><use href="#leaf" fill="#999"/></svg>
-      Laicalasse
-    </div>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/company/laicalasse" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://x.com/laicalassehq" target="_blank" rel="noopener">X / Twitter</a>
-      <a href="mailto:hello@laicalasse.com">hello@laicalasse.com</a>
-    </div>
-    <div class="footer-copy">&copy; 2026 Laicalasse</div>
+    </p>
+    <ul>
+      <li><a class="text-link" href="https://www.linkedin.com/company/laicalasse" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="text-link" href="https://x.com/laicalassehq" target="_blank" rel="noopener">X</a></li>
+      <li><a class="text-link" href="https://www.kvk.nl/bestellen/#/91663245000057327599" target="_blank" rel="noopener">Registered in the Netherlands (KVK)</a></li>
+    </ul>
   </div>
 </footer>
-
-<script src="script.js"></script>
 
 </body>
 </html>
